@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Triangle-free subgraphs of exact chromatic number in shift graphs</title>
+<style>
+  @page {
+    size: A4;
+    margin: 25mm 24mm 25mm 24mm;
+    @bottom-center {
+      content: counter(page);
+      font-family: "STIX Two Text", "Times New Roman", Times, Georgia, serif;
+      font-size: 9.5pt;
+    }
+  }
+  @page :first {
+    @bottom-center { content: none; }
+  }
+  html { font-size: 10pt; }
+  body {
+    font-family: "STIX Two Text", "Times New Roman", Times, Georgia, "STIXGeneral", serif;
+    line-height: 1.25;
+    color: #000;
+    background: #fff;
+    max-width: 162mm;
+    margin: 0 auto;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    font-variant-numeric: lining-nums;
+  }
+  @media screen { body { padding: 20mm 0; } }
+  p { margin: 0 0 0.32em 0; }
+  p + p { text-indent: 0; }
+  a { color: inherit; text-decoration: none; }
+  sup, sub { font-size: 72%; line-height: 0; position: relative; vertical-align: baseline; }
+  sup { top: -0.48em; }
+  sub { top: 0.24em; }
+  sup sub { top: 0.18em; }
+  sub sub { top: 0.18em; }
+  .ss { display: inline-flex; flex-direction: column; vertical-align: 0.62em; font-size: 72%;
+        line-height: 0.92; margin: 0 0 -0.3em 0.04em; text-align: left; }
+  .ss > span { display: block; }
+  .up { font-style: normal; }
+  .sc { font-variant: small-caps; }
+  code, pre { font-family: Menlo, Monaco, "Courier New", monospace; }
+  code { font-size: 88%; }
+
+  header { text-align: center; margin-bottom: 1.0em; }
+  h1 { font-size: 14.5pt; font-weight: bold; line-height: 1.25; margin: 0 0 0.7em 0; }
+  .author { font-variant: small-caps; font-size: 11.5pt; letter-spacing: 0.02em; margin: 0 0 0.3em 0; }
+  .date { font-size: 10pt; margin: 0; }
+  .abstract { margin: 0 9mm 0.9em 9mm; font-size: 9.2pt; line-height: 1.3; }
+  .abstract .head { font-variant: small-caps; }
+  .fnote { font-size: 8.4pt; line-height: 1.26; margin: 0.5em 0 1.0em 0; padding-top: 0.3em;
+           border-top: 0.5pt solid #000; width: 100%; }
+  .fnote p { margin: 0; }
+
+  h2 { font-size: 10.5pt; font-weight: normal; font-variant: small-caps; letter-spacing: 0.03em;
+       text-align: center; margin: 1.1em 0 0.42em 0; break-after: avoid; }
+  h3 { font-size: 10pt; font-weight: bold; margin: 0.7em 0 0.25em 0; break-after: avoid; }
+  .runin { font-weight: bold; }
+  .runin-i { font-style: italic; }
+
+  .thm { margin: 0.65em 0 0.5em 0; }
+  .thm p { font-style: italic; }
+  .thm .th { font-weight: bold; font-style: normal; }
+  .thm .tn { font-style: normal; }
+  .defn { margin: 0.65em 0 0.5em 0; }
+  .defn .th { font-weight: bold; }
+  .rem { margin: 0.5em 0 0.4em 0; }
+  .rem .th { font-style: italic; }
+  .claim { margin: 0.5em 0 0.35em 0; }
+  .claim p { font-style: italic; }
+  .claim .th { font-style: normal; font-variant: small-caps; }
+  .proof { margin: 0.25em 0 0.6em 0; }
+  .proof .ph { font-style: italic; }
+  .qed { float: right; padding-left: 1em; }
+  .qedc { float: right; padding-left: 1em; }
+
+  ul, ol { margin: 0.15em 0 0.4em 0; padding-left: 1.5em; }
+  li { margin: 0 0 0.12em 0; }
+  ol.paren { list-style: none; padding-left: 1.9em; }
+  ol.paren > li { position: relative; }
+  ol.paren > li > .lbl { position: absolute; left: -1.9em; width: 1.6em; text-align: right; }
+
+  pre.lean { font-size: 8.4pt; line-height: 1.35; margin: 0.5em 0 0.7em 0; padding: 0.5em 0.8em;
+             border-left: 1.2pt solid #888; background: #f6f6f6; text-align: left; white-space: pre;
+             break-inside: avoid; }
+
+  .refs { font-size: 8.6pt; line-height: 1.23; }
+  .refs table { border-collapse: collapse; width: 100%; }
+  .refs td { vertical-align: top; padding: 0 0 0.1em 0; text-align: left; }
+  .refs td.key { white-space: nowrap; padding-right: 0.9em; width: 1%; }
+  .smallsec { font-size: 9pt; line-height: 1.24; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Triangle-free subgraphs of exact chromatic number<br>in shift graphs</h1>
+  <p class="author">Nacho Mascort<sup>∗</sup></p>
+  <p class="date">31 December 2026</p>
+</header>
+
+<div class="abstract">
+<p><span class="head">Abstract.</span> Erdős and Hajnal asked (Erdős problem #1175) whether for every uncountable cardinal κ there is a cardinal λ such that every graph of chromatic number exactly λ has a triangle-free subgraph of chromatic number exactly κ. We show in ZFC that shift graphs are not counterexamples. For regular uncountable κ and any cardinal ν ≥ κ<sup>&lt;κ</sup> with <span class="up">cf</span>&#8239;ν = κ, every shift graph Sh₂(μ) with μ ≥ ν⁺ has a triangle-free subgraph of chromatic number exactly κ; the proof is self-contained. With ZFC colourings of Todorcevic and of Shelah in place of the elementary colouring, the threshold drops to μ ≥ (κ<sup>&lt;κ</sup>)⁺, so every shift graph of chromatic number &gt; κ has a triangle-free subgraph of chromatic number exactly κ. These results are partial and do not settle #1175 itself.</p>
+</div>
+
+<div class="fnote">
+<p><sup>∗</sup>This work was done with Claude (Anthropic, Claude Opus 5.5) under the author’s direction, and two separate blind Claude sessions refereed it (see the review note and the AI disclosure at the end); no human has checked the mathematics.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2>1. Introduction</h2>
+
+<h3>1.1. The problem</h3>
+
+<p>The following is a question of Erdős and Hajnal [Va99, 7.92], Erdős problem #1175. Let κ be an uncountable cardinal. Must there be a cardinal λ such that every graph of chromatic number exactly λ has a triangle-free subgraph of chromatic number exactly κ? Subgraphs need not be induced.</p>
+
+<p>In Formal Conjectures [FC], the main statement of <code>FormalConjectures/<wbr>ErdosProblems/<wbr>1175.lean</code> is the following (μ there plays the role of λ). It is tagged <code>research open</code>, and the file on <code>main</code> was unchanged on 31 December 2026.</p>
+
+<pre class="lean">theorem erdos_1175 :
+    ∀ (κ : Cardinal), ℵ₀ &lt; κ →
+      ∃ (μ : Cardinal),
+        ∀ (V : Type*) (G : SimpleGraph V), G.chromaticCardinal = μ →
+          ∃ (H : G.Subgraph), H.coe.CliqueFree 3 ∧ H.coe.chromaticCardinal = κ</pre>
+
+<p>The file has two variants. The variant <code>threshold_formulation</code> asks the same for every graph with χ ≥ λ; it is a strengthening. The variant <code>aleph_one</code> (κ = λ = ℵ₁) fails in ZFC by Land’s construction (§1.2); Formal Conjectures still tags it <code>research open</code>.</p>
+
+<p>Everything proved below concerns the class of shift graphs, and the problem itself stays open.</p>
+
+<h3>1.2. Prior work</h3>
+
+<p><span class="runin-i">Komjáth–Shelah</span> [KS88] (the reference given in Formal Conjectures). Their Theorem 1: consistently with 2<sup>ℵ₀</sup> = ℵ₂, there is a graph of chromatic number ℵ₁ in which every <i>K</i>(ω+1)-free subgraph, in particular every triangle-free subgraph, is countably chromatic. Their Theorem 4: a <i>K</i>₄-free graph with χ &gt; 2<sup>ℵ₀</sup> has an uncountably chromatic triangle-free subgraph.</p>
+
+<p><span class="runin-i">J. Land</span> (2026, for #740). The Formal Conjectures file <code>740.lean</code> records #740 as solved, with a Lean proof in the Palomar registry. Land gives, in ZFC, a graph of chromatic number ℵ₁ whose triangle-free subgraphs are all countably chromatic, so λ = κ = ℵ₁ fails in ZFC.</p>
+
+<p><span class="runin-i">Juan Beltran</span>, erdosproblemaday.com [EPD] submission <a href="https://erdosproblemaday.com/submission/7mjpvq">7mjpvq</a> (27 Dec 2026, verified by the site, with Lean). Land’s construction works for every successor κ = θ⁺: no λ ≤ κ works, and if some λ works, the least such λ is a successor ≥ κ⁺.</p>
+
+<p><span class="runin-i">The erdosproblemaday.com working report</span> <a href="https://erdosproblemaday.com/report/1175">/report/1175</a> (28 Jul 2026). It contains the <i>K</i><sub><i>q</i></sub>-free hierarchy: if <i>G</i> is <i>K</i><sub><i>q</i></sub>-free and all its triangle-free subgraphs have χ ≤ κ, then χ(<i>G</i>) ≤ ℶ<sub><i>q</i>−3</sub>(κ); the clique lemma: a graph containing <i>K</i><sub>κ</sub> has an exactly κ-chromatic triangle-free subgraph, by the Erdős–Rado graph [ER60]; and, on finite-clique hosts, a reduction of the exact-κ case to <em>triangle-free interpolation at κ</em>: “every triangle-free graph of chromatic number &gt; κ has a subgraph of chromatic number exactly κ”. The report marks this step [c], not proved.</p>
+
+<p><span class="runin-i">DotCSV</span>, submission <a href="https://erdosproblemaday.com/submission/rrzjvv">rrzjvv</a> (18 Dec 2026; site verdict partial). Positive consistency: from an inaccessible limit of measurables, a model of ZFC + CH in which every graph <i>X</i> with χ(<i>X</i>) &gt; 2<sup>&lt;κ</sup> has a spanning subgraph of chromatic number κ with a homomorphism to any prescribed graph of size and chromatic number κ. So #1175 holds in that model, even with large odd girth. The site checked the one-stage engine (one measurable, CH, the pair (ℵ₂, ℵ₁)), not the iteration.</p>
+
+<p><span class="runin-i">Daniel Seijo</span>, submission <a href="https://erdosproblemaday.com/submission/eeam0i">eeam0i</a> for #739 (verified by the site, 27 Dec 2026). Consistently with CH and 2<sup>ℵ₁</sup> = ℵ₃, some graph of size and chromatic number ℵ₂ has no subgraph of chromatic number ℵ₁. In that model λ = ℵ₂ does not work for κ = ℵ₁, so DotCSV’s threshold χ &gt; 2<sup>&lt;κ</sup> is not a ZFC theorem.</p>
+
+<p><span class="runin-i">Ruth Wang</span>, <a href="https://github.com/Hatsuyuki-Ruth/relative-consistency/tree/c13de4111047c68b98cbfe97a5f552a29810239d/erdos-739-gch">Hatsuyuki-Ruth/relative-consistency</a> at commit c13de41: a Lean proof, prepared with GPT-6.3 Astra. The erdosproblemaday.com write-up for #739 (28 Dec 2026) describes it and reports rebuilding it. It shows: if ZFC is consistent, so is ZFC + GCH + “some triangle-free graph on ω₂ has chromatic number ℵ₂, and none of its subgraphs has chromatic number ℵ₁”. So triangle-free interpolation at ℵ₁ is consistently false, even under GCH; we report this from the write-up, as we have not read this proof.</p>
+
+<p><span class="runin-i">Galvin’s question (#739)</span> [Ga73]. Galvin showed that the induced version implies 2<sup><i>k</i></sup> &lt; 2<sup><i>n</i></sup> for all <i>k</i> &lt; <i>n</i>; the argument uses shift graphs (see Remark 6.1). Komjáth [Ko88b]: consistently with 2<sup>ℵ₀</sup> = 2<sup>ℵ₁</sup> = 2<sup>ℵ₂</sup> = ℵ₃, some ℵ₂-chromatic graph has no ℵ₁-chromatic subgraph. Javi Lopez (submission 96a4h8, verified; site write-up 28 Dec 2026): from a huge cardinal, a model of GCH in which Galvin’s statement holds for all graphs.</p>
+
+<p><span class="runin-i">Classical tools used here.</span> Shift graphs and their chromatic number (Erdős–Hajnal [EH68]); the line-digraph formula (Proposition 2.2), whose finite case is due to Harner–Entringer [HE72] and Poljak–Rödl [PR81]; the Erdős–Hajnal–Rado colouring [EHR65], which is Claim 1 below; and two ZFC colourings, used only in Theorem S⁺: Todorcevic’s λ⁺ ↛ [λ⁺]<span class="ss"><span>2</span><span>λ⁺</span></span> for regular λ [Tod87], and Shelah’s Pr₁(λ⁺, λ⁺, <span class="up">cf</span>&#8239;λ, <span class="up">cf</span>&#8239;λ) for singular λ [Sh:g, Ch. II].</p>
+
+<h3>1.3. Results</h3>
+
+<p>All results are in ZFC. <em>Theorem S</em> (Section 3) is the main result: for every regular uncountable κ, every shift graph Sh₂(μ) with μ large enough has a triangle-free subgraph of chromatic number exactly κ, where “large enough” means μ ≥ ν⁺ for some ν ≥ κ<sup>&lt;κ</sup> with <span class="up">cf</span>&#8239;ν = κ. It is self-contained. <em>Theorem S′</em> (Section 4) is the line-digraph version.</p>
+
+<p><em>Theorem S⁺</em> (Section 5) replaces the elementary colouring by two classical ZFC colourings: Todorcevic’s for successors of regular cardinals and Shelah’s for successors of singular cardinals. This lowers the threshold to μ ≥ (κ<sup>&lt;κ</sup>)⁺. Its Corollary 5.5 reads: <em>for regular uncountable κ, every shift graph of chromatic number &gt; κ has a triangle-free subgraph of chromatic number exactly κ.</em></p>
+
+<p>Consequences (Section 6): shift graphs, and every graph that contains a large enough shift graph as a subgraph, cannot be counterexamples to #1175; and the “triangle-free chromatic interpolation” step, to which the erdosproblemaday.com working report reduces the exact-κ case, holds for shift graphs. All of this is partial, in the sense that it does not settle #1175 in either direction (Remark 6.2(4)).</p>
+
+<h3>1.4. Novelty</h3>
+
+<p>We found no earlier statement of Theorem S, S′, S⁺ or Corollary 5.5; the sources searched on 30–31 December 2026 are listed in the review note at the end. <em>Honest assessment.</em> The ingredients are classical: shift graphs, the line-digraph formula, the Erdős–Hajnal–Rado, Todorcevic and Shelah colourings, and a pigeonhole on patterns, and the theorem may well be folklore. We could not read in full the most likely places for such a remark: Galvin 1973 and Komjáth’s surveys (paywalled, or the host was unreachable); Komjáth’s 2025 Erdős–Hajnal problem list (Bull. Symb. Logic 31), read only through plasma-ai’s summary; and Hajnal–Komjáth’s 2003 work on shift graphs, which we have not read, so novelty should be treated as unconfirmed.</p>
+
+
+
+<!-- ============================================================ -->
+<h2>2. Preliminaries</h2>
+
+<p><em>Set-theoretic notation.</em> For a set <i>X</i>, [<i>X</i>]² is the set of its 2-element subsets; for ordinals we write a pair as (α, β) with α &lt; β. [<i>X</i>]<sup>λ</sup> and [<i>X</i>]<sup>&lt;λ</sup> are the subsets of <i>X</i> of size λ and of size &lt; λ, and <i>f</i>″<i>A</i> = {<i>f</i>(<i>a</i>) : <i>a</i> ∈ <i>A</i>}. Graph colourings are proper colourings of vertices; χ is the chromatic number.</p>
+
+<div class="defn"><p><span class="th">Definition 2.1</span> (Shift graphs and line digraphs)<b>.</b> The shift graph Sh₂(μ) has as vertices the pairs (α, β) with α &lt; β &lt; μ, and as edges the pairs {(α, β), (β, γ)} with α &lt; β &lt; γ. It is triangle-free. For an acyclic digraph <i>D</i>, <i>L</i>(<i>D</i>) is the graph on the arcs of <i>D</i> in which consecutive arcs <i>u</i>→<i>v</i>, <i>v</i>→<i>w</i> are adjacent. If <i>D</i> has no directed cycle of length ≤ 3, then <i>L</i>(<i>D</i>) is triangle-free, and Sh₂(μ) = <i>L</i>(transitive tournament on μ). We write χ(<i>D</i>) for the chromatic number of the underlying graph of <i>D</i>.</p></div>
+
+<div class="thm"><p><span class="th">Proposition 2.2</span> <span class="tn">(Chromatic number of a line digraph, infinite case; recalled)</span>. For every <span class="up">infinite</span> cardinal ν: χ(<i>L</i>(<i>D</i>)) ≤ ν if and only if χ(<i>D</i>) ≤ 2<sup>ν</sup>. Hence:</p>
+<ol class="paren">
+<li><span class="lbl">(a)</span><i>if χ(D) is infinite, then χ(L(D)) = <span class="up">min</span>{ν : χ(D) ≤ 2<sup>ν</sup>};</i></li>
+<li><span class="lbl">(b)</span><i>for infinite μ, χ(<span class="up">Sh₂</span>(μ)) = <span class="up">min</span>{ν : μ ≤ 2<sup>ν</sup>}; in particular χ(<span class="up">Sh₂</span>(μ)) &gt; κ if and only if μ &gt; 2<sup>κ</sup>.</i></li>
+</ol></div>
+
+<div class="proof">
+<p><span class="ph">Proof.</span> (≤) Let <i>g</i>: <i>V</i>(<i>D</i>) → <sup>ν</sup>2 be a proper colouring. Colour the arc <i>u</i>→<i>v</i> by (Δ(<i>g</i>(<i>u</i>), <i>g</i>(<i>v</i>)), <i>g</i>(<i>u</i>)(Δ)), where Δ is the first place where the two sequences differ. Suppose two consecutive arcs <i>u</i>→<i>v</i> and <i>v</i>→<i>w</i> got the same colour (δ, <i>i</i>). Then <i>g</i>(<i>v</i>)(δ) = 1−<i>i</i> (from <i>u</i>→<i>v</i>) and <i>g</i>(<i>v</i>)(δ) = <i>i</i> (from <i>v</i>→<i>w</i>), a contradiction. This uses ν·2 colours, which equals ν because ν is infinite.</p>
+<p>(≥, valid for every ν) Given a proper ν-colouring <i>c</i> of <i>L</i>(<i>D</i>), the map <i>u</i> ↦ {<i>c</i>(<i>u</i>→<i>w</i>) : <i>u</i>→<i>w</i>} is a proper colouring of <i>D</i>. Suppose <i>u</i>→<i>v</i> and the two sets were equal. Then <i>c</i>(<i>u</i>→<i>v</i>) = <i>c</i>(<i>v</i>→<i>w</i>) for some <i>w</i>, and <i>u</i>→<i>v</i>, <i>v</i>→<i>w</i> is an edge of <i>L</i>(<i>D</i>), a contradiction.</p>
+<p>(The formula) If χ(<i>D</i>) is infinite, χ(<i>L</i>(<i>D</i>)) cannot be a finite <i>n</i>, since that would give χ(<i>D</i>) ≤ 2<sup><i>n</i></sup>. So both sides equal the least infinite ν with χ(<i>D</i>) ≤ 2<sup>ν</sup>. For Sh₂(μ), the transitive tournament on μ has χ = μ. <span class="qed">∎</span></p>
+</div>
+
+<div class="rem"><p><span class="th">Remark 2.3.</span> For finite values the formula is different (Harner–Entringer [HE72]; Poljak–Rödl [PR81], with the middle binomial coefficient). Only infinite ν ≥ κ &gt; ℵ₀ is used below.</p></div>
+
+<div class="defn"><p><span class="th">Definition 2.4</span> (Colouring relations)<b>.</b> Following [Ri11, §1], “the (negative) partition relation κ ↛ [κ]<span class="ss"><span>2</span><span>θ</span></span> stands for the existence of a function <i>f</i>: [κ]² → θ such that <i>f</i>″[<i>A</i>]² = θ for every <i>A</i> ⊆ κ of size κ”. The relation Pr₁(λ, λ, θ, σ) asserts a colouring <i>c</i>: [λ]² → θ with the following property: for every family of λ pairwise disjoint sets <i>t</i><sub>α</sub> ∈ [λ]<sup>&lt;σ</sup> and every ς &lt; θ, there are α &lt; β with <i>c</i> constant equal to ς on <i>t</i><sub>α</sub> × <i>t</i><sub>β</sub>.</p></div>
+
+<!-- ============================================================ -->
+<h2>3. Theorem S</h2>
+
+<div class="thm"><p><span class="th">Theorem S</span> <span class="tn">(Main result)</span>. Let κ be regular and uncountable, τ = κ<sup>&lt;κ</sup>, and ν a cardinal ≥ τ with <span class="up">cf</span>&#8239;ν = κ (for example ν = τ<sup>+κ</sup>). For every μ ≥ ν⁺, <span class="up">Sh₂</span>(μ) has a (triangle-free) subgraph H with χ(H) = κ.</p></div>
+
+<div class="proof">
+<p><span class="ph">Proof.</span> Since Sh₂(ν⁺) is an induced subgraph of Sh₂(μ), we may take μ = ν⁺. Fix ⟨ν<sub><i>i</i></sub> : <i>i</i> &lt; κ⟩ increasing and cofinal in ν, and let π: ν → κ, π(γ) = min{<i>i</i> : γ &lt; ν<sub><i>i</i></sub>}. Each fibre π<sup>−1</sup>(<i>i</i>) ⊆ ν<sub><i>i</i></sub> has size &lt; ν. For each β &lt; ν⁺ fix an injection <i>e</i><sub>β</sub>: β → ν. Define <i>c</i>: [ν⁺]² → κ by <i>c</i>(α, β) = π(<i>e</i><sub>β</sub>(α)) for α &lt; β. (This is the Erdős–Hajnal–Rado colouring [EHR65].)</p>
+
+<div class="claim"><p><span class="th">Claim 1.</span> If X ⊆ ν⁺ and |X| = ν⁺, then |c″[X]²| = κ.</p></div>
+
+<p><span class="ph"><i>Proof of Claim 1.</i></span> Let β be the ν-th element of <i>X</i>, so |<i>X</i> ∩ β| = ν, and put <i>Z</i> = <i>e</i><sub>β</sub>[<i>X</i> ∩ β], a set of size ν. Suppose <i>Z</i> met fewer than κ fibres, say those indexed by <i>I</i> with |<i>I</i>| &lt; κ. Since κ = cf&#8239;κ, <i>I</i> is bounded by some <i>j</i> &lt; κ, so <i>Z</i> ⊆ ν<sub><i>j</i></sub> and |<i>Z</i>| &lt; ν, a contradiction. So the values <i>c</i>(α, β), α ∈ <i>X</i> ∩ β, are κ many. <span class="qedc">□</span></p>
+
+<p><em>The graph.</em> Let <i>H</i> have vertex set [ν⁺]² and edges {(α, β), (β, γ)} with α &lt; β &lt; γ and <i>c</i>(α, β) ≠ <i>c</i>(β, γ). Then <i>H</i> ⊆ Sh₂(ν⁺), so <i>H</i> is triangle-free, and <i>c</i> properly colours <i>H</i>, so χ(<i>H</i>) ≤ κ.</p>
+
+<div class="claim"><p><span class="th">Claim 2.</span> χ(H) ≥ κ.</p></div>
+
+<p><span class="ph"><i>Proof of Claim 2.</i></span> Let <i>d</i>: [ν⁺]² → θ properly colour <i>H</i>, with θ &lt; κ. For β &lt; ν⁺ and <i>k</i> &lt; θ, let</p>
+<p style="text-align:center">In<span class="ss"><span><i>k</i></span><span>β</span></span> = {α &lt; β : <i>d</i>(α, β) = <i>k</i>} &nbsp;and&nbsp; Out<span class="ss"><span><i>k</i></span><span>β</span></span> = {γ &gt; β : <i>d</i>(β, γ) = <i>k</i>}.</p>
+<p>If both are nonempty, take α ∈ In<span class="ss"><span><i>k</i></span><span>β</span></span> and γ ∈ Out<span class="ss"><span><i>k</i></span><span>β</span></span>. The vertices (α, β) and (β, γ) are Sh₂-adjacent with the same <i>d</i>-colour, hence not <i>H</i>-adjacent, hence <i>c</i>(α, β) = <i>c</i>(β, γ). So all arcs at β with <i>d</i>-colour <i>k</i> carry one <i>c</i>-value, ξ<sub>β</sub>(<i>k</i>).</p>
+<p>Let the <em>pattern</em> <i>P</i><sub>β</sub>: θ → {0, 1, 2, 3} × (κ ∪ {∗}) record which of In<span class="ss"><span><i>k</i></span><span>β</span></span> and Out<span class="ss"><span><i>k</i></span><span>β</span></span> are nonempty, and ξ<sub>β</sub>(<i>k</i>) when both are (∗ otherwise). There are at most (4κ)<sup>θ</sup> ≤ τ &lt; ν⁺ patterns. Since ν⁺ is regular, some pattern class <i>X</i> = {β : <i>P</i><sub>β</sub> = <i>P</i>} has size ν⁺.</p>
+<p>Take α &lt; β in <i>X</i> and let <i>k</i> = <i>d</i>(α, β). Then β ∈ Out<span class="ss"><span><i>k</i></span><span>α</span></span> and α ∈ In<span class="ss"><span><i>k</i></span><span>β</span></span>. Since <i>P</i><sub>α</sub> = <i>P</i><sub>β</sub> = <i>P</i>, the <i>k</i>-th entry of <i>P</i> says both sides are nonempty, and <i>c</i>(α, β) = ξ<sub>α</sub>(<i>k</i>) is the value stored in <i>P</i>(<i>k</i>). Hence <i>c</i>″[<i>X</i>]² ⊆ {ξ : some <i>P</i>(<i>k</i>) = (both, ξ)}, a set of size ≤ θ &lt; κ. This contradicts Claim 1. <span class="qed">∎</span></p>
+</div>
+
+<div class="rem"><p><span class="th">Remark 3.1</span> (Where the hypotheses are used)<i>.</i> Regularity of κ is used only in Claim 1; <span class="up">cf</span>&#8239;ν = κ only in Claim 1; κ<sup>&lt;κ</sup> ≤ ν only to count patterns (κ<sup>θ</sup> ≤ κ<sup>&lt;κ</sup> for θ &lt; κ, and κ<sup>θ</sup> = κ if θ is finite); the regularity of ν⁺ and the choice of the injections <i>e</i><sub>β</sub> use AC, and neither GCH nor any assumption on 2<sup>&lt;κ</sup> is used.</p></div>
+
+<!-- ============================================================ -->
+<h2>4. Theorem S′</h2>
+
+<div class="thm"><p><span class="th">Theorem S′</span> <span class="tn">(Line digraphs)</span>. Let κ be regular and uncountable, and ν ≥ κ<sup>&lt;κ</sup> with <span class="up">cf</span>&#8239;ν = κ. Let D be a digraph whose arcs all point upward along a well-order of V(D), and in which every vertex has at most ν back-neighbours. If χ(D) = ν⁺, then L(D) has a triangle-free subgraph with χ = κ.</p></div>
+
+<p>Theorem S is the case where <i>D</i> is the transitive tournament on ν⁺. Below, <i>N</i><sup>−</sup>(<i>v</i>) is the set of back-neighbours of <i>v</i>.</p>
+
+<div class="proof">
+<p><span class="ph">Proof.</span> <em>The colouring.</em> <i>L</i>(<i>D</i>) is triangle-free, since <i>D</i> has no directed cycles. Take π: ν → κ as in Theorem S and injections <i>e</i><sub><i>v</i></sub>: <i>N</i><sup>−</sup>(<i>v</i>) → ν. Put <i>c</i>(<i>u</i>→<i>v</i>) = π(<i>e</i><sub><i>v</i></sub>(<i>u</i>)), and let <i>H</i><sub><i>c</i></sub> be the subgraph of <i>L</i>(<i>D</i>) whose edges are the consecutive pairs <i>u</i>→<i>v</i>, <i>v</i>→<i>w</i> with <i>c</i>(<i>u</i>→<i>v</i>) ≠ <i>c</i>(<i>v</i>→<i>w</i>). Then χ(<i>H</i><sub><i>c</i></sub>) ≤ κ.</p>
+<p><em>Setting up the contradiction.</em> Let <i>d</i> properly colour <i>H</i><sub><i>c</i></sub> with θ &lt; κ colours. Define In<span class="ss"><span><i>k</i></span><span><i>v</i></span></span>, Out<span class="ss"><span><i>k</i></span><span><i>v</i></span></span>, ξ<sub><i>v</i></sub>(<i>k</i>) and the patterns <i>P</i><sub><i>v</i></sub> at the vertices of <i>D</i> exactly as in Claim 2. As there, all arcs at <i>v</i> with <i>d</i>-colour <i>k</i> carry the <i>c</i>-value ξ<sub><i>v</i></sub>(<i>k</i>) when In<span class="ss"><span><i>k</i></span><span><i>v</i></span></span> and Out<span class="ss"><span><i>k</i></span><span><i>v</i></span></span> are both nonempty. There are at most κ<sup>θ</sup> ≤ κ<sup>&lt;κ</sup> ≤ ν pattern classes <i>Y</i><sub><i>P</i></sub> ⊆ <i>V</i>(<i>D</i>).</p>
+<p><em>A large class.</em> If every <i>D</i>[<i>Y</i><sub><i>P</i></sub>] had χ ≤ ν, then χ(<i>D</i>) ≤ ν·ν = ν. So some <i>Y</i> = <i>Y</i><sub><i>P</i></sub> has χ(<i>D</i>[<i>Y</i>]) &gt; ν. Then some <i>v</i> ∈ <i>Y</i> has a set <i>B</i> of ν back-neighbours inside <i>Y</i>. Otherwise colour <i>Y</i> greedily along the well-order: each vertex has fewer than ν earlier neighbours in <i>Y</i>, so a colour &lt; ν is always free. That would give χ(<i>D</i>[<i>Y</i>]) ≤ ν.</p>
+<p><em>The contradiction.</em> For <i>u</i> ∈ <i>B</i> let <i>k</i> = <i>d</i>(<i>u</i>→<i>v</i>). Then Out<span class="ss"><span><i>k</i></span><span><i>u</i></span></span> ∋ <i>v</i> and In<span class="ss"><span><i>k</i></span><span><i>v</i></span></span> ∋ <i>u</i>, and <i>P</i><sub><i>u</i></sub> = <i>P</i><sub><i>v</i></sub> = <i>P</i>. So <i>P</i>(<i>k</i>) has both flags set, and <i>c</i>(<i>u</i>→<i>v</i>) = ξ<sub><i>v</i></sub>(<i>k</i>) lies in <i>C</i><sub><i>P</i></sub> = {ξ : some <i>P</i>(<i>k</i>) = (both, ξ)}, which has size ≤ θ. But <i>e</i><sub><i>v</i></sub>[<i>B</i>] has size ν, so, as in Claim 1, it meets κ fibres of π. So {<i>c</i>(<i>u</i>→<i>v</i>) : <i>u</i> ∈ <i>B</i>} has size κ &gt; θ, a contradiction. <span class="qed">∎</span></p>
+</div>
+
+<!-- ============================================================ -->
+<h2>5. Theorem S⁺, the Lemma and the Corollary</h2>
+
+<p>Claim 2 needs only this: for some ρ ≥ κ<sup>&lt;κ</sup>, a colouring <i>c</i>: [ρ⁺]² → κ with |<i>c</i>″[<i>X</i>]²| = κ for every <i>X</i> ∈ [ρ⁺]<sup>ρ⁺</sup>. Two ZFC theorems supply one.</p>
+
+<div class="thm"><p><span class="th">Theorem A</span> <span class="tn">(Todorcevic [Tod87]; cited)</span>. For every infinite regular cardinal ρ, ρ⁺ ↛ [ρ⁺]<span class="ss"><span>2</span><span>ρ⁺</span></span>. That is, there is f: [ρ⁺]² → ρ⁺ with f″[A]² = ρ⁺ for every A ⊆ ρ⁺ of size ρ⁺.</p></div>
+
+<div class="rem"><p><span class="th">Remark 5.1</span> (On Theorem A)<i>.</i> <em>Where it is proved:</em> [Tod87, §5 “Coloring larger squares”, (5.1)–(5.2)]. Assumption (5.1) there is: θ = ρ⁺ with ρ regular, and a C-sequence ⟨<i>C</i><sub>α</sub> : α &lt; ρ⁺⟩ with <span class="up">otp</span>&#8239;<i>C</i><sub>α</sub> ≤ ρ. Such a sequence exists in ZFC: take <i>C</i><sub>α</sub> club in α of order type cf&#8239;α ≤ ρ. Under (5.1) Todorcevic defines <i>a</i>: [ρ⁺]² → ρ⁺ and proves (5.2): for every <i>A</i> ⊆ ρ⁺ of size ρ⁺, <i>a</i>″[<i>A</i>]² contains a club relative to <i>S</i> = {δ &lt; ρ⁺ : cf&#8239;δ = ρ}.</p>
+<p><em>The Solovay splitting step.</em> <i>S</i> is stationary in ρ⁺. By Solovay’s theorem (see Jech, <i>Set Theory</i>, 3rd ed., Ch. 8), <i>S</i> splits into ρ⁺ pairwise disjoint stationary sets ⟨<i>S</i><sub><i>i</i></sub> : <i>i</i> &lt; ρ⁺⟩. Put <i>f</i>(α, β) = <i>i</i> if <i>a</i>(α, β) ∈ <i>S</i><sub><i>i</i></sub>, and <i>f</i>(α, β) = 0 if <i>a</i>(α, β) ∉ <i>S</i>. For <i>A</i> of size ρ⁺, <i>a</i>″[<i>A</i>]² ⊇ <i>C</i> ∩ <i>S</i> for some club <i>C</i>, and <i>C</i> meets every <i>S</i><sub><i>i</i></sub>, so <i>f</i>″[<i>A</i>]² = ρ⁺. Todorcevic describes the same step himself in §4, for ω₁.</p>
+<p><em>Checking.</em> The second blind referee (see the review note) checked (5.1)–(5.2) against the text of the paper, through the OCR layer of the scanned PDF.</p>
+<p><em>Secondary statements.</em> Rinot [Ri11, §1]: “at the mid 1980’s, Todorcevic [16] (= [Tod87]) made a breakthrough, proving outright in ZFC that λ⁺ ↛ [λ⁺]<span class="ss"><span>2</span><span>λ⁺</span></span> holds for every regular cardinal λ”, with the relation as quoted in Definition 2.4.</p>
+<p><em>The rectangular form.</em> λ⁺ ↛ [λ⁺; λ⁺]<span class="ss"><span>2</span><span>λ⁺</span></span> is stronger. Rinot–Todorcevic [RT13] give a uniform proof of it for every regular λ. Earlier cases are due to Shelah, for uncountable λ (e.g. [Sh:572]), and to Moore [Mo06], for λ = ℵ₀. Poór–Rinot [PR23] use [RT13] for every infinite regular λ.</p></div>
+
+<div class="thm"><p><span class="th">Theorem B</span> <span class="tn">(Shelah [Sh:g, Ch. II = Sh:355, Conclusion 4.1(a), p. 67]; cited)</span>. For every singular cardinal ρ, Pr₁(ρ⁺, ρ⁺, <span class="up">cf</span>&#8239;ρ, <span class="up">cf</span>&#8239;ρ) holds.</p></div>
+
+<div class="rem"><p><span class="th">Remark 5.2</span> (On Theorem B)<i>.</i> <em>Consequence.</em> Take the <i>t</i><sub>α</sub> in Definition 2.4 to be singletons (allowed since σ = cf&#8239;ρ &gt; 2). This gives ρ⁺ ↛ [ρ⁺]<span class="ss"><span>2</span><span>cf&#8239;ρ</span></span>: some <i>f</i>: [ρ⁺]² → cf&#8239;ρ takes all cf&#8239;ρ values on every <i>X</i> ⊆ ρ⁺ of size ρ⁺.</p>
+<p><em>Sources.</em> We state the theorem as Eisworth states it, in [Ei07] and [Ei10], and did not read Shelah’s book itself. In [Ei07], the scale colouring “witnesses that Pr₁(μ⁺, μ⁺, cf(μ), cf(μ)) holds for any singular μ — this is a result of Shelah (Conclusion 4.1(a) on page 67 of [Sh:355])”. In [Ei10], (1.1) states the same; after the definition of Pr₁ it notes that for θ &gt; 2, Pr₁(λ, μ, κ, θ) implies λ ↛ [μ]<span class="ss"><span>2</span><span>κ</span></span>, “as one may take the sets <i>t</i><sub>α</sub> to be singletons”.</p></div>
+
+<div class="thm"><p><span class="th">Lemma 5.3.</span> For every regular κ, <span class="up">cf</span>(κ<sup>&lt;κ</sup>) ≥ κ.</p></div>
+
+<div class="proof">
+<p><span class="ph">Proof.</span> Let τ = κ<sup>&lt;κ</sup> = sup{κ<sup>θ</sup> : θ &lt; κ a cardinal}.</p>
+<p><em>The supremum is attained, τ = κ<sup>θ₀</sup>.</em> Then for every cardinal θ with 1 ≤ θ &lt; κ, τ<sup>θ</sup> = κ<sup>θ₀·θ</sup> ≤ τ. Here θ₀·θ = max(θ₀, θ) &lt; κ, or θ₀·θ is finite and κ<sup>θ₀·θ</sup> = κ. So τ<sup>θ</sup> = τ for all such θ. By König, τ<sup>cf&#8239;τ</sup> &gt; τ, so cf&#8239;τ ≥ κ.</p>
+<p><em>The supremum is not attained.</em> Then κ is a limit cardinal, and θ ↦ κ<sup>θ</sup> is nondecreasing and not eventually constant on the κ cardinals below κ. So cf&#8239;τ = cf&#8239;κ = κ. <span class="qed">∎</span></p>
+</div>
+
+<div class="thm"><p><span class="th">Theorem S⁺.</span> Let κ be regular and uncountable, τ = κ<sup>&lt;κ</sup>, and ρ ≥ τ a cardinal with <span class="up">cf</span>&#8239;ρ ≥ κ. For every μ ≥ ρ⁺, <span class="up">Sh₂</span>(μ) has a triangle-free subgraph H with χ(H) = κ. By Lemma 5.3, ρ = τ qualifies, so this holds for every μ ≥ (κ<sup>&lt;κ</sup>)⁺.</p></div>
+
+<div class="proof">
+<p><span class="ph">Proof.</span> As before we may take μ = ρ⁺.</p>
+<p><em>A colouring that is onto on large sets.</em> If ρ is regular, take <i>f</i>: [ρ⁺]² → σ := ρ⁺ from Theorem A. If ρ is singular, take <i>f</i>: [ρ⁺]² → σ := cf&#8239;ρ from Theorem B (Remark 5.2). In both cases <i>f</i>″[<i>A</i>]² = σ for every <i>A</i> ∈ [ρ⁺]<sup>ρ⁺</sup>, and σ ≥ κ. Fix a surjection <i>s</i>: σ → κ and put <i>c</i> = <i>s</i>∘<i>f</i>: [ρ⁺]² → κ.</p>
+<div class="claim"><p><span class="th">Claim 1⁺.</span> For every X ∈ [ρ⁺]<sup>ρ⁺</sup>, c″[X]² = s[f″[X]²] = s[σ] = κ.</p></div>
+<p>Define <i>H</i> from <i>c</i> exactly as in Theorem S, with ν⁺ replaced by ρ⁺. Then <i>H</i> ⊆ Sh₂(ρ⁺) is triangle-free, and <i>c</i> is a proper κ-colouring of <i>H</i>.</p>
+<p><em>Claim 2 goes through word for word.</em> A proper <i>d</i> with θ &lt; κ colours gives at most κ<sup>θ</sup> ≤ τ ≤ ρ &lt; ρ⁺ patterns. ρ⁺ is regular, so some pattern class <i>X</i> has size ρ⁺. Then <i>c</i>″[<i>X</i>]² has size ≤ θ &lt; κ, contradicting Claim 1⁺. <span class="qed">∎</span></p>
+</div>
+
+<div class="rem"><p><span class="th">Remark 5.4.</span> Regularity of ρ is used only to choose between Theorems A and B. Claim 2 uses only that ρ⁺ is regular. <em>S⁺ contains Theorem S:</em> in Theorem S, ν ≥ τ, so ν⁺ ≥ τ⁺. Theorem S stays the main result because it is self-contained: it needs only the Erdős–Hajnal–Rado colouring, proved inline, whereas S⁺ rests on the two cited theorems.</p></div>
+
+<div class="thm"><p><span class="th">Corollary 5.5</span> <span class="tn">(Interpolation for shift graphs; uses S⁺)</span>. Let κ be regular and uncountable. Every shift graph of chromatic number &gt; κ has a triangle-free subgraph of chromatic number exactly κ. That is, for every μ &gt; 2<sup>κ</sup>, <span class="up">Sh₂</span>(μ) has a triangle-free subgraph H with χ(H) = κ. This is ZFC, using the cited Theorems A and B.</p></div>
+
+<div class="proof">
+<p><span class="ph">Proof.</span> By Proposition 2.2, χ(Sh₂(μ)) &gt; κ if and only if μ &gt; 2<sup>κ</sup>. Put τ = κ<sup>&lt;κ</sup> ≤ κ<sup>κ</sup> = 2<sup>κ</sup> &lt; μ, so μ ≥ τ⁺. By Lemma 5.3, cf&#8239;τ ≥ κ, so S⁺ applies with ρ = τ. <span class="qed">∎</span></p>
+</div>
+
+<div class="rem"><p><span class="th">Remark 5.6</span> (A case beyond Theorem S)<i>.</i> The first version of this work excluded μ = (2<sup>κ</sup>)⁺ with τ = 2<sup>κ</sup> singular. There cf(2<sup>κ</sup>) &gt; κ by König, so Theorem B applies to ρ = 2<sup>κ</sup>. Theorem S cannot be used there, since it needs cf&#8239;ν = κ. The case is not vacuous: by Easton’s theorem, 2<sup>ℵ₀</sup> = 2<sup>ℵ₁</sup> = ℵ<sub>ω₂</sub> is consistent, and then for κ = ℵ₁, τ = 2<sup>κ</sup> = ℵ<sub>ω₂</sub> is singular.</p></div>
+
+<div class="thm"><p><span class="th">Corollary 5.7</span> <span class="tn">(Every uncountable κ)</span>. Let κ be any uncountable cardinal, regular or singular, and μ any cardinal. Then <span class="up">Sh₂</span>(μ) has a triangle-free subgraph of chromatic number exactly κ if and only if χ(Sh₂(μ)) ≥ κ. In particular, for every uncountable κ, every shift graph of chromatic number &gt; κ has a triangle-free subgraph of chromatic number exactly κ.</p></div>
+
+<div class="proof">
+<p><span class="ph">Proof.</span> A subgraph has chromatic number at most χ(Sh₂(μ)), which gives one direction. Shift graphs are triangle-free, so if χ(Sh₂(μ)) = κ we take H = Sh₂(μ), and if χ(Sh₂(μ)) &gt; κ with κ regular we apply Corollary 5.5. Let κ be singular with χ(Sh₂(μ)) ≥ κ, and choose uncountable successor cardinals κ<sub>j</sub> &lt; κ (j &lt; cf&#8239;κ) cofinal in κ, each of them regular. Since κ<sub>j</sub> &lt; χ(Sh₂(μ)), Proposition 2.2 gives μ &gt; 2<sup>κ<sub>j</sub></sup>. As cf&#8239;κ &lt; μ, we split μ into cf&#8239;κ pairwise disjoint sets A<sub>j</sub> of size μ. Each Sh₂(A<sub>j</sub>) is a subgraph of Sh₂(μ) isomorphic to Sh₂(μ), so Corollary 5.5 at κ<sub>j</sub> gives a triangle-free subgraph H<sub>j</sub> of it with χ(H<sub>j</sub>) = κ<sub>j</sub>. The vertex sets [A<sub>j</sub>]² are pairwise disjoint, so H = ⋃<sub>j</sub> H<sub>j</sub> is a disjoint union of triangle-free graphs. Colouring each H<sub>j</sub> from κ<sub>j</sub> ⊆ κ shows χ(H) ≤ κ, while χ(H) ≥ κ<sub>j</sub> for every j gives χ(H) ≥ κ. <span class="qed">∎</span></p>
+</div>
+
+<div class="rem"><p><span class="th">Remark 5.8</span><i>.</i> The disjoint-union step is standard, and the content of Corollary 5.7 lies in the regular case. It was added on 31 December 2026, after the submission, on the suggestion of a third blind Claude referee. While formalising S⁺ in Lean we had first noticed that its proof never uses the regularity of κ, which gives the conclusion for μ ≥ (κ<sup>&lt;κ</sup>)⁺⁺ through Theorem A with ρ = (κ<sup>&lt;κ</sup>)⁺; the referee confirmed this and pointed out the sharper form above.</p></div>
+
+<!-- ============================================================ -->
+<h2>6. Consequences for #1175 and remarks</h2>
+
+<div class="rem"><p><span class="th">Remark 6.1</span> (Galvin’s obstruction)<i>.</i> Take κ = ℵ₁ and assume 2<sup>ℵ₀</sup> = 2<sup>ℵ₁</sup>.</p>
+<ul>
+<li>No induced subgraph of any shift graph has chromatic number ℵ₁. This is Galvin’s obstruction, and here it follows from Proposition 2.2: an induced subgraph of Sh₂(μ) on <i>W</i> ⊆ [μ]² is <i>L</i>(<i>D</i>) for the digraph <i>D</i> = (μ, <i>W</i>). So χ = ℵ₁ would need 2<sup>ℵ₀</sup> &lt; χ(<i>D</i>) ≤ 2<sup>ℵ₁</sup>.</li>
+<li>Every subgraph of a shift graph with ≤ ℵ₁ vertices is countably chromatic. Its vertices use a set <i>S</i> of at most ℵ₁ ordinals, so it lies inside <i>L</i>(<i>T</i><sub><i>S</i></sub>) for the transitive tournament <i>T</i><sub><i>S</i></sub> on <i>S</i>, and χ(<i>L</i>(<i>T</i><sub><i>S</i></sub>)) ≤ ℵ₀ by Proposition 2.2 because |<i>S</i>| ≤ ℵ₁ ≤ 2<sup>ℵ₀</sup>.</li>
+<li>So the <i>H</i> of Theorem S is non-induced, and it reaches χ = ℵ₁ only “globally”.</li>
+</ul></div>
+
+<div class="rem"><p><span class="th">Remark 6.2</span> (Exact relevance to #1175)<i>.</i> Write ν for any cardinal as in Theorem S, for example ν = (κ<sup>&lt;κ</sup>)<sup>+κ</sup>.</p>
+<ol class="paren">
+<li><span class="lbl">(1)</span><em>Graphs containing a large shift graph.</em> Every graph <i>G</i> containing Sh₂(ν⁺) as a subgraph, not necessarily induced, has a triangle-free subgraph of chromatic number exactly κ; in particular this holds for every graph that contains Sh₂(((κ<sup>&lt;κ</sup>)<sup>+κ</sup>)⁺). By S⁺, Sh₂((κ<sup>&lt;κ</sup>)⁺) already suffices. So no such <i>G</i> can witness a failure of #1175 at κ, and the natural Galvin-type counterexample family, shift graphs under 2<sup>&lt;κ</sup> = 2<sup>κ</sup>, cannot refute #1175 or its threshold variant.</li>
+<li><span class="lbl">(2)</span><em>Shift graphs are not counterexamples.</em> If χ(Sh₂(μ)) = λ &gt; ν, then μ &gt; 2<sup>ν</sup> ≥ ν⁺ by Proposition 2.2, so (1) applies. Hence, for every λ &gt; ν, every shift graph of chromatic number λ has a triangle-free subgraph of chromatic number κ, and the shift-graph family cannot refute #1175 at any regular uncountable κ. With S⁺ (Corollary 5.5) it holds for every λ &gt; κ, with no exception, and by Corollary 5.7 for every uncountable κ, regular or singular.</li>
+<li><span class="lbl">(3)</span><em>The site’s step [c] for shift graphs.</em> Triangle-free interpolation at κ (step [c] of /report/1175) holds in ZFC when the triangle-free graph is a shift graph Sh₂(μ): for all μ ≥ ν⁺, by Theorem S; and for all μ &gt; 2<sup>κ</sup>, that is, for every shift graph of chromatic number &gt; κ, by Corollary 5.5. In general it is consistently false (Wang’s GCH graph, §1.2).</li>
+<li><span class="lbl">(4)</span><em>What this does not do.</em> It does not settle #1175 in either direction. It gives no λ that works for all graphs, and it constructs no model in which some κ has no λ. The site’s reduction applies [c] to an arbitrary triangle-free subgraph <i>H</i> of a finite-clique host. Our results say nothing about such an <i>H</i> unless it contains a large shift graph.</li>
+</ol></div>
+
+<div class="rem"><p><span class="th">Remark 6.3</span> (Galvin’s question, #739)<i>.</i> Theorem S gives ZFC instances of Galvin’s property for shift graphs (subgraphs, not induced), and Corollary 5.5 gives the property for every shift graph and every regular uncountable κ below its chromatic number.</p>
+<p><em>Galvin’s own example.</em> Sh₂((2<sup>ℵ₀</sup>)⁺) has χ = ℵ₂ and no induced ℵ₁-chromatic subgraph under 2<sup>ℵ₀</sup> = 2<sup>ℵ₁</sup> &lt; 2<sup>ℵ₂</sup>. In ZFC it has a non-induced triangle-free subgraph of chromatic number ℵ₁. Theorem S alone does not reach that graph: for κ = ℵ₁ we have τ = 2<sup>ℵ₀</sup>, and cf(2<sup>ℵ₀</sup>) = cf(2<sup>ℵ₁</sup>) &gt; ℵ₁ by König. So ν = 2<sup>ℵ₀</sup> is not admissible, the least admissible ν is (2<sup>ℵ₀</sup>)<sup>+ω₁</sup>, and the threshold ((2<sup>ℵ₀</sup>)<sup>+ω₁</sup>)⁺ lies above that graph. S⁺ with ρ = 2<sup>ℵ₀</sup> covers it, since cf&#8239;ρ ≥ ℵ₁ = κ by König: through Theorem A when 2<sup>ℵ₀</sup> is regular, and through Theorem B when it is singular. These observations concern shift graphs only and say nothing about #739 for general graphs.</p></div>
+
+<div class="rem"><p><span class="th">Example 6.4</span> (Small cases)<i>.</i></p>
+<ul>
+<li>κ = ℵ₁ under GCH: Sh₂(ℵ₃) has χ = ℵ₂ and, by Theorem S with ν = ℵ₁, an ℵ₁-chromatic triangle-free subgraph.</li>
+<li>κ = ℵ₁ under 2<sup>ℵ₀</sup> = 2<sup>ℵ₁</sup> = ℵ₃: τ = ℵ₃ is regular, so Sh₂(μ) for every μ ≥ ℵ₄ has one (Theorem A).</li>
+<li>κ = ℵ₁ under 2<sup>ℵ₀</sup> = 2<sup>ℵ₁</sup> = ℵ<sub>ω₂</sub> (Easton): τ = ℵ<sub>ω₂</sub> has cofinality ω₂. Galvin’s graph Sh₂(ℵ<sub>ω₂+1</sub>), with χ = ℵ₂, has one through Theorem B.</li>
+</ul></div>
+
+<!-- ============================================================ -->
+<h2>7. Open questions</h2>
+
+<ul>
+<li><em>#1175 itself.</em> Neither a ZFC proof nor a model in which some uncountable κ has no witness λ is known. Positive consistency: DotCSV. Known failures: in ZFC only for λ ≤ κ with κ a successor (Land, Beltran); in particular models for particular λ (Komjáth–Shelah, Seijo, Wang).</li>
+<li><em>Triangle-free interpolation in general.</em> It is consistently false at ℵ₁, even with GCH (Wang). We do not know whether it can be proved for triangle-free graphs of sufficiently large chromatic number, which is what #1175 would need.</li>
+<li><em>Shift graphs, remaining cases.</em> Subgraphs of shift graphs that contain no large Sh₂ are not covered. Singular κ is covered by Corollary 5.7.</li>
+<li><em>Other candidate counterexamples</em> are not addressed here: Land-type tree graphs, the Komjáth–Shelah forcing graphs, Wang’s graph.</li>
+<li><em>Folklore.</em> Whether Theorem S is folklore is not known (§1.4).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2>Acknowledgements and review note</h2>
+
+<div class="smallsec">
+<p>Two blind referees checked the work. Each was a separate Claude session that saw only the part it reviewed, not our notes or the full package, so these are AI checks and no human reviewer was involved.</p>
+
+<p><span class="runin">Referee 1</span> checked Theorem S, Theorem S′ and their surrounding text: the proofs line by line; the cardinal arithmetic; the small cases κ = ℵ₁ (under CH and under ¬CH) and κ = ℵ₂. It found no counterexample. Verdict: <em>holds with fixes</em>; the proof of Theorem S is correct as written, and so is S′. Novelty: <em>probably new</em>; no source was found; the ingredients are classical, and it may be folklore. Fixes applied: (F1) Proposition 2.2 is stated for infinite ν only; (F2) the trivial case of S′ is dropped: an earlier draft also stated a case κ<sup>&lt;κ</sup> &lt; χ(<i>D</i>) ≤ 2<sup>κ</sup>, and the referee pointed out that by Proposition 2.2, χ(<i>L</i>(<i>D</i>)) = κ already there; (F3) an overclaim about Galvin’s graph Sh₂((2<sup>ℵ₀</sup>)⁺), which lies below Theorem S’s threshold, is removed; (F4) its optional strengthening through Todorcevic’s colouring is included as Theorem S⁺.</p>
+
+<p><span class="runin">Referee 2</span> checked S⁺, the Corollary and the citations. Sources it checked: [Tod87] §5 through the OCR layer of the scanned paper, Rinot 2011/2012 [Ri11], Poór–Rinot [PR23], the abstract of [RT13], and Eisworth [Ei07, Ei10]. Verdicts: S⁺ <em>holds with fixes</em>; Corollary <em>holds with fixes</em>; the mathematics is correct. Fixes applied: the precise pointer [Tod87, §5, (5.1)–(5.2)] with the Solovay splitting step; the label “[16] (= [Tod87])” in the Rinot quote, and the published version of [Ri11]; [RT13] in full, crediting Shelah and Moore for earlier cases of the rectangular form; removal of the wrong justification “that is why S⁺ needs ρ regular”; S⁺ strengthened to every ρ ≥ κ<sup>&lt;κ</sup> with cf&#8239;ρ ≥ κ, through Shelah’s Pr₁ for singular ρ, with the Lemma cf(κ<sup>&lt;κ</sup>) ≥ κ; the Corollary’s exception dropped, and the remarks and open questions updated to match.</p>
+
+<p><em>Literature search for §1.4.</em> We searched (30–31 Dec 2026): erdosproblemaday.com (for #1175, the problem page, /report/1175 and submissions 7mjpvq and rrzjvv; for #739, the problem page, the 28 Dec write-up and submissions eeam0i, al03pb and 96a4h8); the Formal Conjectures files <code>1175.lean</code>, <code>739.lean</code>, <code>740.lean</code>, <code>918.lean</code>, <code>919.lean</code>, <code>1176.lean</code>, and Formal Conjectures and teorth pull requests mentioning 1175; the scanned paper of Komjáth–Shelah 1988 via shelah.logic.at, pages 697 and 701–702; the LaTeX source of Lambie-Hanson–Rinot (arXiv 1708.06929), its tables of compactness and incompactness results; the LaTeX sources of Rinot (arXiv 1103.2838), Poór–Rinot (arXiv 2305.11155) and Eisworth (arXiv math/0703647, 0905.3754); the OCR text of [Tod87] §5; and GitHub repository and code search (“erdos_1175”, “erdos 1175”, “shift graph” together with chromatic and Galvin, Todorcevic together with 1175). That search found tanoy2k/erdos-1175-lean4-bounds (44 modules, none about shift graphs), Mandrilsquad1441/erdos-resultados/erdos1175 (last commit 27 Dec), and plasma-ai/erdos (its #1175 page, and its summary of Komjáth’s 2025 problem list, whose Problem 45(A) commentary mentions only Komjáth–Shelah). Referee 1 also searched zbMATH reviews of Galvin 1973, Komjáth 1988, Komjáth 2002 and Shelah 1990; the abstracts of Komjáth–Shelah 1988, Lambie-Hanson–Soukup (arXiv 2002.02480) and the Baumgartner memorial (arXiv 1705.02219); and the arXiv API.</p>
+
+<p><em>Not re-reviewed.</em> The strengthened S⁺, Lemma 5.3 and the exception-free Corollary 5.5 follow referee 2’s own outline; they were not reviewed again in this wording. Theorem S and its proof are unchanged throughout. This preprint re-typesets the reviewed note (submitted to erdosproblemaday.com as uepndq); the typesetting and rewording were not refereed.</p>
+
+<p><em>Scope.</em> Proved in ZFC: Theorem S, Theorem S′ and the Lemma cf(κ<sup>&lt;κ</sup>) ≥ κ. Proved in ZFC from the cited theorems [Tod87] (Theorem A) and [Sh:g] (Theorem B): Theorem S⁺ and the Corollary. Theorem S is formalised in Lean 4 with Mathlib, with no sorry and only the standard axioms; S⁺ and Corollary 5.5 are formalised from Theorems A and B stated as hypotheses (repository folder lean/). Corollary 5.7 is not formalised. No human has checked the proofs, and nothing here settles #1175 or #739.</p>
+</div>
+
+<h2>AI disclosure</h2>
+
+<div class="smallsec">
+<p>Nacho Mascort directed this work. Claude (Anthropic, Claude Opus 5.5, in Claude Code) chose the approach, found the proofs, searched the literature and wrote this text. The two blind reviews described in the review note were done by separate Claude sessions. No human has checked the mathematics, and no code from other repositories was run.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2>References</h2>
+
+<div class="refs">
+<table>
+<tr><td class="key">[Ei07]</td><td>T. Eisworth, <i>A note on strong negative partition relations</i>, arXiv:math/0703647.</td></tr>
+<tr><td class="key">[Ei10]</td><td>T. Eisworth, <i>Club-guessing, stationary reflection, and coloring theorems</i>, Ann. Pure Appl. Logic 161 (2010), 1216–1243 (arXiv:0905.3754).</td></tr>
+<tr><td class="key">[EH68]</td><td>P. Erdős, A. Hajnal, <i>On chromatic number of infinite graphs</i>, in: Theory of Graphs (Tihany 1966), Academic Press, 1968, 83–98.</td></tr>
+<tr><td class="key">[EHR65]</td><td>P. Erdős, A. Hajnal, R. Rado, <i>Partition relations for cardinal numbers</i>, Acta Math. Acad. Sci. Hungar. 16 (1965), 93–196.</td></tr>
+<tr><td class="key">[ER60]</td><td>P. Erdős, R. Rado, <i>A construction of graphs without triangles having pre-assigned order and chromatic number</i>, J. London Math. Soc. 35 (1960), 445–448.</td></tr>
+<tr><td class="key">[EPD]</td><td>erdosproblemaday.com: /problem/1175, /report/1175, /submission/7mjpvq, /submission/rrzjvv, /problem/739, /submission/eeam0i, /submission/al03pb, and the #739 write-up of 28 Dec 2026.</td></tr>
+<tr><td class="key">[FC]</td><td>Formal Conjectures: <code>FormalConjectures/<wbr>ErdosProblems/<wbr>1175.lean</code>, <code>739.lean</code>, <code>740.lean</code>.</td></tr>
+<tr><td class="key">[Ga73]</td><td>F. Galvin, <i>Chromatic numbers of subgraphs</i>, Period. Math. Hungar. 4 (1973), 117–119 (not read).</td></tr>
+<tr><td class="key">[HE72]</td><td>C. C. Harner, R. C. Entringer, <i>Arc colorings of digraphs</i>, J. Combin. Theory Ser. B 13 (1972), 219–225.</td></tr>
+<tr><td class="key">[Ko88b]</td><td>P. Komjáth, <i>Consistency results on infinite graphs</i>, Israel J. Math. 61 (1988), 285–294 (not read).</td></tr>
+<tr><td class="key">[KS88]</td><td>P. Komjáth, S. Shelah, <i>Forcing constructions for uncountably chromatic graphs</i>, J. Symbolic Logic 53 (1988), 696–707.</td></tr>
+<tr><td class="key">[Mo06]</td><td>J. T. Moore, <i>A solution to the L space problem</i>, J. Amer. Math. Soc. 19 (2006), 717–736.</td></tr>
+<tr><td class="key">[PR81]</td><td>S. Poljak, V. Rödl, <i>On the arc-chromatic number of a digraph</i>, J. Combin. Theory Ser. B 31 (1981), 190–198.</td></tr>
+<tr><td class="key">[PR23]</td><td>M. Poór, A. Rinot, <i>A Shelah group in ZFC</i>, arXiv:2305.11155.</td></tr>
+<tr><td class="key">[Ri11]</td><td>A. Rinot, <i>Transforming rectangles into squares, with applications to strong colorings</i>, Adv. Math. 231 (2012), no. 2, 1085–1099 (arXiv:1103.2838).</td></tr>
+<tr><td class="key">[RT13]</td><td>A. Rinot, S. Todorcevic, <i>Rectangular square-bracket operation for successor of regular cardinals</i>, Fund. Math. 220 (2013), no. 2, 119–128.</td></tr>
+<tr><td class="key">[Sh:g]</td><td>S. Shelah, <i>Cardinal Arithmetic</i>, Oxford Logic Guides 29, Oxford University Press, 1994; Ch. II is [Sh:355], “ℵ<sub>ω+1</sub> has a Jonsson algebra”. Conclusion 4.1(a), p. 67, as stated in [Ei07, Ei10]; the book was not read.</td></tr>
+<tr><td class="key">[Sh:572]</td><td>S. Shelah, <i>Colouring and non-productivity of ℵ₂-c.c.</i>, Ann. Pure Appl. Logic 84 (1997), 153–174.</td></tr>
+<tr><td class="key">[Tod87]</td><td>S. Todorcevic, <i>Partitioning pairs of countable ordinals</i>, Acta Math. 159 (1987), 261–294; §5, (5.1)–(5.2).</td></tr>
+<tr><td class="key">[Va99]</td><td>Vázsonyi, <i>Some of Paul’s favourite problems</i> (FC’s source for the statement).</td></tr>
+</table>
+</div>
+
+</body>
+</html>

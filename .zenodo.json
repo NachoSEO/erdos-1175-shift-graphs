@@ -1,0 +1,21 @@
+{
+  "title": "Triangle-free subgraphs of exact chromatic number κ in shift graphs (Erdős problem #1175, partial result)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Mascort, Nacho"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Erdős problem 1175",
+    "shift graphs",
+    "chromatic number",
+    "triangle-free subgraphs",
+    "infinite combinatorics",
+    "Lean 4"
+  ],
+  "description": "<p>In ZFC, for every regular uncountable cardinal κ, every shift graph Sh_2(μ) with μ ≥ ν⁺ for some ν ≥ κ^{&lt;κ} with cf ν = κ has a triangle-free subgraph of chromatic number exactly κ (Theorem S). Using Todorcevic's and Shelah's colourings, the threshold drops to (κ^{&lt;κ})⁺ (Theorem S⁺), so every shift graph of chromatic number > κ has such a subgraph; a corollary extends this to every uncountable κ. This is a partial result on Erdős problem #1175; it does not settle the problem. Theorem S is formalized in Lean 4 (sorry-free; axioms propext, Classical.choice, Quot.sound). The work was produced with Claude (Anthropic), an AI system, under the author's direction and refereed by separate blind AI sessions; no human expert has checked it yet.</p>"
+}

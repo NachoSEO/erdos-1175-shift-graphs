@@ -1,0 +1,899 @@
+% Triangle-free subgraphs of exact chromatic number in shift graphs
+% LaTeX source (amsart). Same content as paper.html. NOT YET COMPILED:
+% no TeX installation was available when this file was written.
+\documentclass[11pt]{amsart}
+
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{alltt}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------- macros
+\newcommand{\Sh}{\operatorname{Sh}_2}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\In}{\operatorname{In}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\PrOne}{\mathrm{Pr}_1}
+\newcommand{\img}{{}''}          % f''A, the pointwise image
+
+% ---------------------------------------------------------------- theorems
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem*{thmS}{Theorem S}
+\newtheorem*{thmSprime}{Theorem S$'$}
+\newtheorem*{thmSplus}{Theorem S$^{+}$}
+\newtheorem*{thmA}{Theorem A}
+\newtheorem*{thmB}{Theorem B}
+\newtheorem*{claimone}{Claim 1}
+\newtheorem*{claimtwo}{Claim 2}
+\newtheorem*{claimoneplus}{Claim 1$^{+}$}
+
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{example}[proposition]{Example}
+
+\renewcommand{\qedsymbol}{$\blacksquare$}
+\newenvironment{claimproof}[1][Proof of the claim]%
+  {\begin{proof}[#1]\renewcommand{\qedsymbol}{$\square$}}{\end{proof}}
+
+% ---------------------------------------------------------------- front matter
+\title{Triangle-free subgraphs of exact chromatic number in shift graphs}
+\author{Nacho Mascort}
+\thanks{This work was done with Claude (Anthropic, Claude Opus 5.5) under the
+author's direction, and two separate blind Claude sessions refereed it (see the
+review note and the AI disclosure at the end); no human has checked the
+mathematics.}
+\date{31 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Erd\H{o}s and Hajnal asked (Erd\H{o}s problem \#1175) whether for every
+uncountable cardinal $\kappa$ there is a cardinal $\lambda$ such that every graph
+of chromatic number exactly $\lambda$ has a triangle-free subgraph of chromatic
+number exactly $\kappa$. We show in ZFC that shift graphs are not
+counterexamples. For regular uncountable $\kappa$ and any cardinal
+$\nu\ge\kappa^{<\kappa}$ with $\cf\nu=\kappa$, every shift graph $\Sh(\mu)$ with
+$\mu\ge\nu^+$ has a triangle-free subgraph of chromatic number exactly $\kappa$;
+the proof is self-contained. With ZFC colourings of Todorcevic and of Shelah in
+place of the elementary colouring, the threshold drops to
+$\mu\ge(\kappa^{<\kappa})^+$, so every shift graph of chromatic number
+$>\kappa$ has a triangle-free subgraph of chromatic number exactly $\kappa$.
+These results are partial and do not settle \#1175 itself.
+\end{abstract}
+
+\maketitle
+
+% ======================================================================
+\section{Introduction}
+
+\subsection{The problem}\label{ssec:problem}
+
+The following is a question of Erd\H{o}s and Hajnal \cite[7.92]{Va99},
+Erd\H{o}s problem \#1175. Let $\kappa$ be an uncountable cardinal. Must there be
+a cardinal $\lambda$ such that every graph of chromatic number exactly $\lambda$
+has a triangle-free subgraph of chromatic number exactly $\kappa$? Subgraphs need
+not be induced.
+
+In Formal Conjectures \cite{FC}, the main statement of
+\nolinkurl{FormalConjectures/ErdosProblems/1175.lean} is the following ($\mu$
+there plays the role of $\lambda$). It is tagged \texttt{research open}, and the
+file on \texttt{main} was unchanged on 31 December 2026.
+
+{\small
+\begin{alltt}
+theorem erdos_1175 :
+    \(\forall\) (\(\kappa\) : Cardinal), \(\aleph\sb{0}\) < \(\kappa\) \(\to\)
+      \(\exists\) (\(\mu\) : Cardinal),
+        \(\forall\) (V : Type*) (G : SimpleGraph V), G.chromaticCardinal = \(\mu\) \(\to\)
+          \(\exists\) (H : G.Subgraph), H.coe.CliqueFree 3 \(\wedge\) H.coe.chromaticCardinal = \(\kappa\)
+\end{alltt}
+}
+
+The file has two variants. The variant \texttt{threshold\_formulation} asks the
+same for every graph with $\chi\ge\lambda$; it is a strengthening. The variant
+\texttt{aleph\_one} ($\kappa=\lambda=\aleph_1$) fails in ZFC by Land's
+construction (\S\ref{ssec:prior}); Formal Conjectures still tags it
+\texttt{research open}.
+
+Everything proved below concerns the class of shift graphs, and the problem
+itself stays open.
+
+\subsection{Prior work}\label{ssec:prior}
+
+\emph{Komj\'ath--Shelah} \cite{KS88} (the reference given in Formal
+Conjectures). Their Theorem~1: consistently with $2^{\aleph_0}=\aleph_2$, there
+is a graph of chromatic number $\aleph_1$ in which every $K(\omega+1)$-free
+subgraph, in particular every triangle-free subgraph, is countably chromatic.
+Their Theorem~4: a $K_4$-free graph with $\chi>2^{\aleph_0}$ has an uncountably
+chromatic triangle-free subgraph.
+
+\emph{J. Land} (2026, for \#740). The Formal Conjectures file
+\texttt{740.lean} records \#740 as solved, with a Lean proof in the Palomar
+registry. Land gives, in ZFC, a graph of chromatic number $\aleph_1$ whose
+triangle-free subgraphs are all countably chromatic, so
+$\lambda=\kappa=\aleph_1$ fails in ZFC.
+
+\emph{Juan Beltran}, erdosproblemaday.com \cite{EPD} submission
+\href{https://erdosproblemaday.com/submission/7mjpvq}{7mjpvq} (27 Dec 2026,
+verified by the site, with Lean). Land's construction works for every successor
+$\kappa=\theta^+$: no $\lambda\le\kappa$ works, and if some $\lambda$ works, the
+least such $\lambda$ is a successor $\ge\kappa^+$.
+
+\emph{The erdosproblemaday.com working report}
+\href{https://erdosproblemaday.com/report/1175}{/report/1175} (28 Jul 2026). It
+contains the $K_q$-free hierarchy: if $G$ is $K_q$-free and all its
+triangle-free subgraphs have $\chi\le\kappa$, then
+$\chi(G)\le\beth_{q-3}(\kappa)$; the clique lemma: a graph containing
+$K_\kappa$ has an exactly $\kappa$-chromatic triangle-free subgraph, by the
+Erd\H{o}s--Rado graph \cite{ER60}; and, on finite-clique hosts, a reduction of
+the exact-$\kappa$ case to \emph{triangle-free interpolation at $\kappa$}:
+``every triangle-free graph of chromatic number $>\kappa$ has a subgraph of
+chromatic number exactly $\kappa$''. The report marks this step [c], not proved.
+
+\emph{DotCSV}, submission
+\href{https://erdosproblemaday.com/submission/rrzjvv}{rrzjvv} (18 Dec 2026; site
+verdict partial). Positive consistency: from an inaccessible limit of
+measurables, a model of ZFC + CH in which every graph $X$ with
+$\chi(X)>2^{<\kappa}$ has a spanning subgraph of chromatic number $\kappa$ with
+a homomorphism to any prescribed graph of size and chromatic number $\kappa$. So
+\#1175 holds in that model, even with large odd girth. The site checked the
+one-stage engine (one measurable, CH, the pair $(\aleph_2,\aleph_1)$), not the
+iteration.
+
+\emph{Daniel Seijo}, submission
+\href{https://erdosproblemaday.com/submission/eeam0i}{eeam0i} for \#739
+(verified by the site, 27 Dec 2026). Consistently with CH and
+$2^{\aleph_1}=\aleph_3$, some graph of size and chromatic number $\aleph_2$ has
+no subgraph of chromatic number $\aleph_1$. In that model $\lambda=\aleph_2$
+does not work for $\kappa=\aleph_1$, so DotCSV's threshold
+$\chi>2^{<\kappa}$ is not a ZFC theorem.
+
+\emph{Ruth Wang},
+\href{https://github.com/Hatsuyuki-Ruth/relative-consistency/tree/c13de4111047c68b98cbfe97a5f552a29810239d/erdos-739-gch}{Hatsuyuki-Ruth/relative-consistency}
+at commit c13de41: a Lean proof, prepared with GPT-6.3 Astra. The
+erdosproblemaday.com write-up for \#739 (28 Dec 2026) describes it and reports
+rebuilding it. It shows: if ZFC is consistent, so is ZFC + GCH + ``some
+triangle-free graph on $\omega_2$ has chromatic number $\aleph_2$, and none of
+its subgraphs has chromatic number $\aleph_1$''. So triangle-free interpolation
+at $\aleph_1$ is consistently false, even under GCH; we report this from the
+write-up, as we have not read this proof.
+
+\emph{Galvin's question (\#739)} \cite{Ga73}. Galvin showed that the induced
+version implies $2^k<2^n$ for all $k<n$; the argument uses shift graphs (see
+Remark~\ref{rem:galvin-obstruction}). Komj\'ath \cite{Ko88b}: consistently with
+$2^{\aleph_0}=2^{\aleph_1}=2^{\aleph_2}=\aleph_3$, some $\aleph_2$-chromatic
+graph has no $\aleph_1$-chromatic subgraph. Javi Lopez (submission 96a4h8,
+verified; site write-up 28 Dec 2026): from a huge cardinal, a model of GCH in
+which Galvin's statement holds for all graphs.
+
+\emph{Classical tools used here.} Shift graphs and their chromatic number
+(Erd\H{o}s--Hajnal \cite{EH68}); the line-digraph formula
+(Proposition~\ref{prop:linedigraph}), whose finite case is due to
+Harner--Entringer \cite{HE72} and Poljak--R\"odl \cite{PR81}; the
+Erd\H{o}s--Hajnal--Rado colouring \cite{EHR65}, which is Claim~1 below; and two
+ZFC colourings, used only in Theorem~S$^+$: Todorcevic's
+$\lambda^+\nrightarrow[\lambda^+]^2_{\lambda^+}$ for regular $\lambda$
+\cite{Tod87}, and Shelah's $\PrOne(\lambda^+,\lambda^+,\cf\lambda,\cf\lambda)$
+for singular $\lambda$ \cite[Ch.~II]{Sh:g}.
+
+\subsection{Results}\label{ssec:results}
+
+All results are in ZFC. \emph{Theorem~S} (Section~\ref{sec:S}) is the main
+result: for every regular uncountable $\kappa$, every shift graph $\Sh(\mu)$
+with $\mu$ large enough has a triangle-free subgraph of chromatic number exactly
+$\kappa$, where ``large enough'' means $\mu\ge\nu^+$ for some
+$\nu\ge\kappa^{<\kappa}$ with $\cf\nu=\kappa$. It is self-contained.
+\emph{Theorem~S$'$} (Section~\ref{sec:Sprime}) is the line-digraph version.
+
+\emph{Theorem~S$^+$} (Section~\ref{sec:Splus}) replaces the elementary colouring
+by two classical ZFC colourings: Todorcevic's for successors of regular
+cardinals and Shelah's for successors of singular cardinals. This lowers the
+threshold to $\mu\ge(\kappa^{<\kappa})^+$. Its
+Corollary~\ref{cor:interpolation} reads: \emph{for regular uncountable
+$\kappa$, every shift graph of chromatic number $>\kappa$ has a triangle-free
+subgraph of chromatic number exactly $\kappa$.}
+
+Consequences (Section~\ref{sec:consequences}): shift graphs, and every graph
+that contains a large enough shift graph as a subgraph, cannot be
+counterexamples to \#1175; and the ``triangle-free chromatic interpolation''
+step, to which the erdosproblemaday.com working report reduces the
+exact-$\kappa$ case, holds for shift graphs. All of this is partial, in the
+sense that it does not settle \#1175 in either direction
+(Remark~\ref{rem:relevance}(4)).
+
+\subsection{Novelty}\label{ssec:novelty}
+
+We found no earlier statement of Theorem~S, S$'$, S$^+$ or
+Corollary~\ref{cor:interpolation}; the sources searched on 30--31 December 2026
+are listed in the review note at the end. \emph{Honest assessment.} The
+ingredients are classical: shift graphs, the line-digraph formula, the
+Erd\H{o}s--Hajnal--Rado, Todorcevic and Shelah colourings, and a pigeonhole on
+patterns, and the theorem may well be folklore. We could not read in full the
+most likely places for such a remark: Galvin 1973 and Komj\'ath's surveys
+(paywalled, or the host was unreachable); Komj\'ath's 2025 Erd\H{o}s--Hajnal
+problem list (Bull. Symb. Logic 31), read only through plasma-ai's summary; and
+Hajnal--Komj\'ath's 2003 work on shift graphs, which we have not read, so
+novelty should be treated as unconfirmed.
+
+% ======================================================================
+\section{Preliminaries}\label{sec:prelim}
+
+\emph{Set-theoretic notation.} For a set $X$, $[X]^2$ is the set of its
+2-element subsets; for ordinals we write a pair as $(\alpha,\beta)$ with
+$\alpha<\beta$. $[X]^\lambda$ and $[X]^{<\lambda}$ are the subsets of $X$ of
+size $\lambda$ and of size $<\lambda$, and $f\img A=\{f(a):a\in A\}$. Graph
+colourings are proper colourings of vertices; $\chi$ is the chromatic number.
+
+\begin{definition}[Shift graphs and line digraphs]\label{def:shift}
+The shift graph $\Sh(\mu)$ has as vertices the pairs $(\alpha,\beta)$ with
+$\alpha<\beta<\mu$, and as edges the pairs $\{(\alpha,\beta),(\beta,\gamma)\}$
+with $\alpha<\beta<\gamma$. It is triangle-free. For an acyclic digraph $D$,
+$L(D)$ is the graph on the arcs of $D$ in which consecutive arcs $u\to v$,
+$v\to w$ are adjacent. If $D$ has no directed cycle of length $\le3$, then
+$L(D)$ is triangle-free, and $\Sh(\mu)=L(\text{transitive tournament on }\mu)$.
+We write $\chi(D)$ for the chromatic number of the underlying graph of $D$.
+\end{definition}
+
+\begin{proposition}[Chromatic number of a line digraph, infinite case;
+recalled]\label{prop:linedigraph}
+For every \textup{infinite} cardinal $\nu$: $\chi(L(D))\le\nu$ if and only if
+$\chi(D)\le2^\nu$. Hence:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item if $\chi(D)$ is infinite, then $\chi(L(D))=\min\{\nu:\chi(D)\le2^\nu\}$;
+\item for infinite $\mu$, $\chi(\Sh(\mu))=\min\{\nu:\mu\le2^\nu\}$; in
+particular $\chi(\Sh(\mu))>\kappa$ if and only if $\mu>2^\kappa$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+($\le$) Let $g\colon V(D)\to{}^{\nu}2$ be a proper colouring. Colour the arc
+$u\to v$ by $(\Delta(g(u),g(v)),\,g(u)(\Delta))$, where $\Delta$ is the first
+place where the two sequences differ. Suppose two consecutive arcs $u\to v$ and
+$v\to w$ got the same colour $(\delta,i)$. Then $g(v)(\delta)=1-i$ (from
+$u\to v$) and $g(v)(\delta)=i$ (from $v\to w$), a contradiction. This uses
+$\nu\cdot2$ colours, which equals $\nu$ because $\nu$ is infinite.
+
+($\ge$, valid for every $\nu$) Given a proper $\nu$-colouring $c$ of $L(D)$, the
+map $u\mapsto\{c(u\to w):u\to w\}$ is a proper colouring of $D$. Suppose
+$u\to v$ and the two sets were equal. Then $c(u\to v)=c(v\to w)$ for some $w$,
+and $u\to v$, $v\to w$ is an edge of $L(D)$, a contradiction.
+
+(The formula) If $\chi(D)$ is infinite, $\chi(L(D))$ cannot be a finite $n$,
+since that would give $\chi(D)\le2^n$. So both sides equal the least infinite
+$\nu$ with $\chi(D)\le2^\nu$. For $\Sh(\mu)$, the transitive tournament on $\mu$
+has $\chi=\mu$.
+\end{proof}
+
+\begin{remark}
+For finite values the formula is different (Harner--Entringer \cite{HE72};
+Poljak--R\"odl \cite{PR81}, with the middle binomial coefficient). Only
+infinite $\nu\ge\kappa>\aleph_0$ is used below.
+\end{remark}
+
+\begin{definition}[Colouring relations]\label{def:relations}
+Following \cite[\S1]{Ri11}, ``the (negative) partition relation
+$\kappa\nrightarrow[\kappa]^2_\theta$ stands for the existence of a function
+$f\colon[\kappa]^2\to\theta$ such that $f\img[A]^2=\theta$ for every
+$A\subseteq\kappa$ of size $\kappa$''. The relation
+$\PrOne(\lambda,\lambda,\theta,\sigma)$ asserts a colouring
+$c\colon[\lambda]^2\to\theta$ with the following property: for every family of
+$\lambda$ pairwise disjoint sets $t_\alpha\in[\lambda]^{<\sigma}$ and every
+$\varsigma<\theta$, there are $\alpha<\beta$ with $c$ constant equal to
+$\varsigma$ on $t_\alpha\times t_\beta$.
+\end{definition}
+
+% ======================================================================
+\section{Theorem S}\label{sec:S}
+
+\begin{thmS}[Main result]
+Let $\kappa$ be regular and uncountable, $\tau=\kappa^{<\kappa}$, and $\nu$ a
+cardinal $\ge\tau$ with $\cf\nu=\kappa$ \textup{(}for example
+$\nu=\tau^{+\kappa}$\textup{)}. For every $\mu\ge\nu^+$, $\Sh(\mu)$ has a
+\textup{(}triangle-free\textup{)} subgraph $H$ with $\chi(H)=\kappa$.
+\end{thmS}
+
+\begin{proof}
+Since $\Sh(\nu^+)$ is an induced subgraph of $\Sh(\mu)$, we may take
+$\mu=\nu^+$. Fix $\langle\nu_i:i<\kappa\rangle$ increasing and cofinal in $\nu$,
+and let $\pi\colon\nu\to\kappa$, $\pi(\gamma)=\min\{i:\gamma<\nu_i\}$. Each
+fibre $\pi^{-1}(i)\subseteq\nu_i$ has size $<\nu$. For each $\beta<\nu^+$ fix an
+injection $e_\beta\colon\beta\to\nu$. Define $c\colon[\nu^+]^2\to\kappa$ by
+$c(\alpha,\beta)=\pi(e_\beta(\alpha))$ for $\alpha<\beta$. (This is the
+Erd\H{o}s--Hajnal--Rado colouring \cite{EHR65}.)
+
+\begin{claimone}
+If $X\subseteq\nu^+$ and $|X|=\nu^+$, then $|c\img[X]^2|=\kappa$.
+\end{claimone}
+
+\begin{claimproof}[Proof of Claim 1]
+Let $\beta$ be the $\nu$-th element of $X$, so $|X\cap\beta|=\nu$, and put
+$Z=e_\beta[X\cap\beta]$, a set of size $\nu$. Suppose $Z$ met fewer than
+$\kappa$ fibres, say those indexed by $I$ with $|I|<\kappa$. Since
+$\kappa=\cf\kappa$, $I$ is bounded by some $j<\kappa$, so $Z\subseteq\nu_j$ and
+$|Z|<\nu$, a contradiction. So the values $c(\alpha,\beta)$,
+$\alpha\in X\cap\beta$, are $\kappa$ many.
+\end{claimproof}
+
+\emph{The graph.} Let $H$ have vertex set $[\nu^+]^2$ and edges
+$\{(\alpha,\beta),(\beta,\gamma)\}$ with $\alpha<\beta<\gamma$ and
+$c(\alpha,\beta)\ne c(\beta,\gamma)$. Then $H\subseteq\Sh(\nu^+)$, so $H$ is
+triangle-free, and $c$ properly colours $H$, so $\chi(H)\le\kappa$.
+
+\begin{claimtwo}
+$\chi(H)\ge\kappa$.
+\end{claimtwo}
+
+\begin{claimproof}[Proof of Claim 2]
+Let $d\colon[\nu^+]^2\to\theta$ properly colour $H$, with $\theta<\kappa$. For
+$\beta<\nu^+$ and $k<\theta$, let
+\[
+\In^k_\beta=\{\alpha<\beta:d(\alpha,\beta)=k\}
+\quad\text{and}\quad
+\Out^k_\beta=\{\gamma>\beta:d(\beta,\gamma)=k\}.
+\]
+If both are nonempty, take $\alpha\in\In^k_\beta$ and
+$\gamma\in\Out^k_\beta$. The vertices $(\alpha,\beta)$ and $(\beta,\gamma)$ are
+$\Sh$-adjacent with the same $d$-colour, hence not $H$-adjacent, hence
+$c(\alpha,\beta)=c(\beta,\gamma)$. So all arcs at $\beta$ with $d$-colour $k$
+carry one $c$-value, $\xi_\beta(k)$.
+
+Let the \emph{pattern}
+$P_\beta\colon\theta\to\{0,1,2,3\}\times(\kappa\cup\{\ast\})$ record which of
+$\In^k_\beta$ and $\Out^k_\beta$ are nonempty, and $\xi_\beta(k)$ when both are
+($\ast$ otherwise). There are at most $(4\kappa)^\theta\le\tau<\nu^+$ patterns.
+Since $\nu^+$ is regular, some pattern class $X=\{\beta:P_\beta=P\}$ has size
+$\nu^+$.
+
+Take $\alpha<\beta$ in $X$ and let $k=d(\alpha,\beta)$. Then
+$\beta\in\Out^k_\alpha$ and $\alpha\in\In^k_\beta$. Since $P_\alpha=P_\beta=P$,
+the $k$-th entry of $P$ says both sides are nonempty, and
+$c(\alpha,\beta)=\xi_\alpha(k)$ is the value stored in $P(k)$. Hence
+$c\img[X]^2\subseteq\{\xi:\text{some }P(k)=(\text{both},\xi)\}$, a set of size
+$\le\theta<\kappa$. This contradicts Claim~1.
+\end{claimproof}
+\end{proof}
+
+\begin{remark}[Where the hypotheses are used]\label{rem:hypotheses}
+Regularity of $\kappa$ is used only in Claim~1; $\cf\nu=\kappa$ only in
+Claim~1; $\kappa^{<\kappa}\le\nu$ only to count patterns
+($\kappa^\theta\le\kappa^{<\kappa}$ for $\theta<\kappa$, and
+$\kappa^\theta=\kappa$ if $\theta$ is finite); the regularity of $\nu^+$ and the
+choice of the injections $e_\beta$ use AC, and neither GCH nor any assumption on
+$2^{<\kappa}$ is used.
+\end{remark}
+
+% ======================================================================
+\section{Theorem \texorpdfstring{S$'$}{S'}}\label{sec:Sprime}
+
+\begin{thmSprime}[Line digraphs]
+Let $\kappa$ be regular and uncountable, and $\nu\ge\kappa^{<\kappa}$ with
+$\cf\nu=\kappa$. Let $D$ be a digraph whose arcs all point upward along a
+well-order of $V(D)$, and in which every vertex has at most $\nu$
+back-neighbours. If $\chi(D)=\nu^+$, then $L(D)$ has a triangle-free subgraph
+with $\chi=\kappa$.
+\end{thmSprime}
+
+Theorem~S is the case where $D$ is the transitive tournament on $\nu^+$. Below,
+$N^-(v)$ is the set of back-neighbours of $v$.
+
+\begin{proof}
+\emph{The colouring.} $L(D)$ is triangle-free, since $D$ has no directed
+cycles. Take $\pi\colon\nu\to\kappa$ as in Theorem~S and injections
+$e_v\colon N^-(v)\to\nu$. Put $c(u\to v)=\pi(e_v(u))$, and let $H_c$ be the
+subgraph of $L(D)$ whose edges are the consecutive pairs $u\to v$, $v\to w$ with
+$c(u\to v)\ne c(v\to w)$. Then $\chi(H_c)\le\kappa$.
+
+\emph{Setting up the contradiction.} Let $d$ properly colour $H_c$ with
+$\theta<\kappa$ colours. Define $\In^k_v$, $\Out^k_v$, $\xi_v(k)$ and the
+patterns $P_v$ at the vertices of $D$ exactly as in Claim~2. As there, all arcs
+at $v$ with $d$-colour $k$ carry the $c$-value $\xi_v(k)$ when $\In^k_v$ and
+$\Out^k_v$ are both nonempty. There are at most
+$\kappa^\theta\le\kappa^{<\kappa}\le\nu$ pattern classes $Y_P\subseteq V(D)$.
+
+\emph{A large class.} If every $D[Y_P]$ had $\chi\le\nu$, then
+$\chi(D)\le\nu\cdot\nu=\nu$. So some $Y=Y_P$ has $\chi(D[Y])>\nu$. Then some
+$v\in Y$ has a set $B$ of $\nu$ back-neighbours inside $Y$. Otherwise colour $Y$
+greedily along the well-order: each vertex has fewer than $\nu$ earlier
+neighbours in $Y$, so a colour $<\nu$ is always free. That would give
+$\chi(D[Y])\le\nu$.
+
+\emph{The contradiction.} For $u\in B$ let $k=d(u\to v)$. Then
+$\Out^k_u\ni v$ and $\In^k_v\ni u$, and $P_u=P_v=P$. So $P(k)$ has both flags
+set, and $c(u\to v)=\xi_v(k)$ lies in
+$C_P=\{\xi:\text{some }P(k)=(\text{both},\xi)\}$, which has size $\le\theta$.
+But $e_v[B]$ has size $\nu$, so, as in Claim~1, it meets $\kappa$ fibres of
+$\pi$. So $\{c(u\to v):u\in B\}$ has size $\kappa>\theta$, a contradiction.
+\end{proof}
+
+% ======================================================================
+\section{Theorem \texorpdfstring{S$^+$}{S+}, the Lemma and the Corollary}\label{sec:Splus}
+
+Claim~2 needs only this: for some $\rho\ge\kappa^{<\kappa}$, a colouring
+$c\colon[\rho^+]^2\to\kappa$ with $|c\img[X]^2|=\kappa$ for every
+$X\in[\rho^+]^{\rho^+}$. Two ZFC theorems supply one.
+
+\begin{thmA}[Todorcevic \cite{Tod87}; cited]
+For every infinite regular cardinal $\rho$,
+$\rho^+\nrightarrow[\rho^+]^2_{\rho^+}$. That is, there is
+$f\colon[\rho^+]^2\to\rho^+$ with $f\img[A]^2=\rho^+$ for every
+$A\subseteq\rho^+$ of size $\rho^+$.
+\end{thmA}
+
+\begin{remark}[On Theorem A]\label{rem:onA}
+\emph{Where it is proved:} \cite[\S5 ``Coloring larger squares'',
+(5.1)--(5.2)]{Tod87}. Assumption (5.1) there is: $\theta=\rho^+$ with $\rho$
+regular, and a C-sequence $\langle C_\alpha:\alpha<\rho^+\rangle$ with
+$\otp C_\alpha\le\rho$. Such a sequence exists in ZFC: take $C_\alpha$ club in
+$\alpha$ of order type $\cf\alpha\le\rho$. Under (5.1) Todorcevic defines
+$a\colon[\rho^+]^2\to\rho^+$ and proves (5.2): for every $A\subseteq\rho^+$ of
+size $\rho^+$, $a\img[A]^2$ contains a club relative to
+$S=\{\delta<\rho^+:\cf\delta=\rho\}$.
+
+\emph{The Solovay splitting step.} $S$ is stationary in $\rho^+$. By Solovay's
+theorem (see Jech, \emph{Set Theory}, 3rd ed., Ch.~8), $S$ splits into $\rho^+$
+pairwise disjoint stationary sets $\langle S_i:i<\rho^+\rangle$. Put
+$f(\alpha,\beta)=i$ if $a(\alpha,\beta)\in S_i$, and $f(\alpha,\beta)=0$ if
+$a(\alpha,\beta)\notin S$. For $A$ of size $\rho^+$,
+$a\img[A]^2\supseteq C\cap S$ for some club $C$, and $C$ meets every $S_i$, so
+$f\img[A]^2=\rho^+$. Todorcevic describes the same step himself in \S4, for
+$\omega_1$.
+
+\emph{Checking.} The second blind referee (see the review note) checked
+(5.1)--(5.2) against the text of the paper, through the OCR layer of the scanned
+PDF.
+
+\emph{Secondary statements.} Rinot \cite[\S1]{Ri11}: ``at the mid 1980's,
+Todorcevic [16] (= \cite{Tod87}) made a breakthrough, proving outright in ZFC
+that $\lambda^+\nrightarrow[\lambda^+]^2_{\lambda^+}$ holds for every regular
+cardinal $\lambda$'', with the relation as quoted in
+Definition~\ref{def:relations}.
+
+\emph{The rectangular form.}
+$\lambda^+\nrightarrow[\lambda^+;\lambda^+]^2_{\lambda^+}$ is stronger.
+Rinot--Todorcevic \cite{RT13} give a uniform proof of it for every regular
+$\lambda$. Earlier cases are due to Shelah, for uncountable $\lambda$
+(e.g.\ \cite{Sh:572}), and to Moore \cite{Mo06}, for $\lambda=\aleph_0$.
+Po\'or--Rinot \cite{PR23} use \cite{RT13} for every infinite regular $\lambda$.
+\end{remark}
+
+\begin{thmB}[Shelah {\cite[Ch.~II = Sh:355, Conclusion 4.1(a), p.~67]{Sh:g}};
+cited]
+For every singular cardinal $\rho$,
+$\PrOne(\rho^+,\rho^+,\cf\rho,\cf\rho)$ holds.
+\end{thmB}
+
+\begin{remark}[On Theorem B]\label{rem:onB}
+\emph{Consequence.} Take the $t_\alpha$ in Definition~\ref{def:relations} to be
+singletons (allowed since $\sigma=\cf\rho>2$). This gives
+$\rho^+\nrightarrow[\rho^+]^2_{\cf\rho}$: some $f\colon[\rho^+]^2\to\cf\rho$
+takes all $\cf\rho$ values on every $X\subseteq\rho^+$ of size $\rho^+$.
+
+\emph{Sources.} We state the theorem as Eisworth states it, in \cite{Ei07} and
+\cite{Ei10}, and did not read Shelah's book itself. In \cite{Ei07}, the scale
+colouring ``witnesses that $\PrOne(\mu^+,\mu^+,\cf(\mu),\cf(\mu))$ holds for any
+singular $\mu$ --- this is a result of Shelah (Conclusion 4.1(a) on page 67 of
+[Sh:355])''. In \cite{Ei10}, (1.1) states the same; after the definition of
+$\PrOne$ it notes that for $\theta>2$, $\PrOne(\lambda,\mu,\kappa,\theta)$
+implies $\lambda\nrightarrow[\mu]^2_\kappa$, ``as one may take the sets
+$t_\alpha$ to be singletons''.
+\end{remark}
+
+\begin{lemma}\label{lem:cf}
+For every regular $\kappa$, $\cf(\kappa^{<\kappa})\ge\kappa$.
+\end{lemma}
+
+\begin{proof}
+Let $\tau=\kappa^{<\kappa}=\sup\{\kappa^\theta:\theta<\kappa\text{ a
+cardinal}\}$.
+
+\emph{The supremum is attained, $\tau=\kappa^{\theta_0}$.} Then for every
+cardinal $\theta$ with $1\le\theta<\kappa$, $\tau^\theta=\kappa^{\theta_0\cdot\theta}\le\tau$. Here
+$\theta_0\cdot\theta=\max(\theta_0,\theta)<\kappa$, or
+$\theta_0\cdot\theta$ is finite and $\kappa^{\theta_0\cdot\theta}=\kappa$. So
+$\tau^\theta=\tau$ for all such $\theta$. By K\"onig,
+$\tau^{\cf\tau}>\tau$, so $\cf\tau\ge\kappa$.
+
+\emph{The supremum is not attained.} Then $\kappa$ is a limit cardinal, and
+$\theta\mapsto\kappa^\theta$ is nondecreasing and not eventually constant on the
+$\kappa$ cardinals below $\kappa$. So $\cf\tau=\cf\kappa=\kappa$.
+\end{proof}
+
+\begin{thmSplus}
+Let $\kappa$ be regular and uncountable, $\tau=\kappa^{<\kappa}$, and
+$\rho\ge\tau$ a cardinal with $\cf\rho\ge\kappa$. For every $\mu\ge\rho^+$,
+$\Sh(\mu)$ has a triangle-free subgraph $H$ with $\chi(H)=\kappa$. By
+Lemma~\textup{\ref{lem:cf}}, $\rho=\tau$ qualifies, so this holds for every
+$\mu\ge(\kappa^{<\kappa})^+$.
+\end{thmSplus}
+
+\begin{proof}
+As before we may take $\mu=\rho^+$.
+
+\emph{A colouring that is onto on large sets.} If $\rho$ is regular, take
+$f\colon[\rho^+]^2\to\sigma:=\rho^+$ from Theorem~A. If $\rho$ is singular, take
+$f\colon[\rho^+]^2\to\sigma:=\cf\rho$ from Theorem~B
+(Remark~\ref{rem:onB}). In both cases $f\img[A]^2=\sigma$ for every
+$A\in[\rho^+]^{\rho^+}$, and $\sigma\ge\kappa$. Fix a surjection
+$s\colon\sigma\to\kappa$ and put $c=s\circ f\colon[\rho^+]^2\to\kappa$.
+
+\begin{claimoneplus}
+For every $X\in[\rho^+]^{\rho^+}$,
+$c\img[X]^2=s[f\img[X]^2]=s[\sigma]=\kappa$.
+\end{claimoneplus}
+
+Define $H$ from $c$ exactly as in Theorem~S, with $\nu^+$ replaced by $\rho^+$.
+Then $H\subseteq\Sh(\rho^+)$ is triangle-free, and $c$ is a proper
+$\kappa$-colouring of $H$.
+
+\emph{Claim~2 goes through word for word.} A proper $d$ with $\theta<\kappa$
+colours gives at most $\kappa^\theta\le\tau\le\rho<\rho^+$ patterns. $\rho^+$ is
+regular, so some pattern class $X$ has size $\rho^+$. Then $c\img[X]^2$ has size
+$\le\theta<\kappa$, contradicting Claim~1$^+$.
+\end{proof}
+
+\begin{remark}\label{rem:Splus}
+Regularity of $\rho$ is used only to choose between Theorems~A and~B. Claim~2
+uses only that $\rho^+$ is regular. \emph{S$^+$ contains Theorem~S:} in
+Theorem~S, $\nu\ge\tau$, so $\nu^+\ge\tau^+$. Theorem~S stays the main result
+because it is self-contained: it needs only the Erd\H{o}s--Hajnal--Rado
+colouring, proved inline, whereas S$^+$ rests on the two cited theorems.
+\end{remark}
+
+\begin{corollary}[Interpolation for shift graphs; uses S$^+$]\label{cor:interpolation}
+Let $\kappa$ be regular and uncountable. Every shift graph of chromatic number
+$>\kappa$ has a triangle-free subgraph of chromatic number exactly $\kappa$.
+That is, for every $\mu>2^\kappa$, $\Sh(\mu)$ has a triangle-free subgraph $H$
+with $\chi(H)=\kappa$. This is ZFC, using the cited Theorems~A and~B.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:linedigraph}, $\chi(\Sh(\mu))>\kappa$ if and only if
+$\mu>2^\kappa$. Put $\tau=\kappa^{<\kappa}\le\kappa^\kappa=2^\kappa<\mu$, so
+$\mu\ge\tau^+$. By Lemma~\ref{lem:cf}, $\cf\tau\ge\kappa$, so S$^+$ applies
+with $\rho=\tau$.
+\end{proof}
+
+\begin{remark}[A case beyond Theorem S]\label{rem:excluded}
+The first version of this work excluded $\mu=(2^\kappa)^+$ with
+$\tau=2^\kappa$ singular. There $\cf(2^\kappa)>\kappa$ by K\"onig, so Theorem~B
+applies to $\rho=2^\kappa$. Theorem~S cannot be used there, since it needs
+$\cf\nu=\kappa$. The case is not vacuous: by Easton's theorem,
+$2^{\aleph_0}=2^{\aleph_1}=\aleph_{\omega_2}$ is consistent, and then for
+$\kappa=\aleph_1$, $\tau=2^\kappa=\aleph_{\omega_2}$ is singular.
+\end{remark}
+
+\begin{corollary}[Every uncountable $\kappa$]\label{cor:all}
+Let $\kappa$ be any uncountable cardinal, regular or singular, and $\mu$ any
+cardinal. Then $\Sh(\mu)$ has a triangle-free subgraph of chromatic number
+exactly $\kappa$ if and only if $\chi(\Sh(\mu))\ge\kappa$. In particular, for
+every uncountable $\kappa$, every shift graph of chromatic number $>\kappa$ has
+a triangle-free subgraph of chromatic number exactly $\kappa$.
+\end{corollary}
+
+\begin{proof}
+A subgraph has chromatic number at most $\chi(\Sh(\mu))$, which gives one
+direction. Shift graphs are triangle-free, so if $\chi(\Sh(\mu))=\kappa$ we
+take $H=\Sh(\mu)$, and if $\chi(\Sh(\mu))>\kappa$ with $\kappa$ regular we apply
+Corollary~\ref{cor:interpolation}. Let $\kappa$ be singular with
+$\chi(\Sh(\mu))\ge\kappa$, and choose uncountable successor cardinals
+$\kappa_j<\kappa$ ($j<\cf\kappa$) cofinal in $\kappa$, each of them regular.
+Since $\kappa_j<\chi(\Sh(\mu))$, Proposition~\ref{prop:linedigraph} gives
+$\mu>2^{\kappa_j}$. As $\cf\kappa<\mu$, we split $\mu$ into $\cf\kappa$
+pairwise disjoint sets $A_j$ of size $\mu$. Each $\Sh(A_j)$ is a subgraph of
+$\Sh(\mu)$ isomorphic to $\Sh(\mu)$, so Corollary~\ref{cor:interpolation} at
+$\kappa_j$ gives a triangle-free subgraph $H_j$ of it with
+$\chi(H_j)=\kappa_j$. The vertex sets $[A_j]^2$ are pairwise disjoint, so
+$H=\bigcup_j H_j$ is a disjoint union of triangle-free graphs. Colouring each
+$H_j$ from $\kappa_j\subseteq\kappa$ shows $\chi(H)\le\kappa$, while
+$\chi(H)\ge\kappa_j$ for every $j$ gives $\chi(H)\ge\kappa$.
+\end{proof}
+
+\begin{remark}
+The disjoint-union step is standard, and the content of
+Corollary~\ref{cor:all} lies in the regular case. It was added on 31 December
+2026, after the submission, on the suggestion of a third blind Claude referee.
+While formalising S$^+$ in Lean we had first noticed that its proof never uses
+the regularity of $\kappa$, which gives the conclusion for
+$\mu\ge(\kappa^{<\kappa})^{++}$ through Theorem~A with
+$\rho=(\kappa^{<\kappa})^+$; the referee confirmed this and pointed out the
+sharper form above.
+\end{remark}
+
+% ======================================================================
+\section{Consequences for \#1175 and remarks}\label{sec:consequences}
+
+\begin{remark}[Galvin's obstruction]\label{rem:galvin-obstruction}
+Take $\kappa=\aleph_1$ and assume $2^{\aleph_0}=2^{\aleph_1}$.
+\begin{itemize}
+\item No induced subgraph of any shift graph has chromatic number $\aleph_1$.
+This is Galvin's obstruction, and here it follows from
+Proposition~\ref{prop:linedigraph}: an induced subgraph of $\Sh(\mu)$ on
+$W\subseteq[\mu]^2$ is $L(D)$ for the digraph $D=(\mu,W)$. So
+$\chi=\aleph_1$ would need $2^{\aleph_0}<\chi(D)\le2^{\aleph_1}$.
+\item Every subgraph of a shift graph with $\le\aleph_1$ vertices is countably
+chromatic. Its vertices use a set $S$ of at most $\aleph_1$ ordinals, so it
+lies inside $L(T_S)$ for the transitive tournament $T_S$ on $S$, and
+$\chi(L(T_S))\le\aleph_0$ by Proposition~\ref{prop:linedigraph} because
+$|S|\le\aleph_1\le2^{\aleph_0}$.
+\item So the $H$ of Theorem~S is non-induced, and it reaches $\chi=\aleph_1$
+only ``globally''.
+\end{itemize}
+\end{remark}
+
+\begin{remark}[Exact relevance to \#1175]\label{rem:relevance}
+Write $\nu$ for any cardinal as in Theorem~S, for example
+$\nu=(\kappa^{<\kappa})^{+\kappa}$.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Graphs containing a large shift graph.} Every graph $G$ containing
+$\Sh(\nu^+)$ as a subgraph, not necessarily induced, has a triangle-free
+subgraph of chromatic number exactly $\kappa$; in particular this holds for
+every graph that contains $\Sh(((\kappa^{<\kappa})^{+\kappa})^+)$. By S$^+$,
+$\Sh((\kappa^{<\kappa})^+)$ already suffices. So no such $G$ can witness a
+failure of \#1175 at $\kappa$, and the natural Galvin-type counterexample
+family, shift graphs under $2^{<\kappa}=2^\kappa$, cannot refute \#1175 or its
+threshold variant.
+\item \emph{Shift graphs are not counterexamples.} If
+$\chi(\Sh(\mu))=\lambda>\nu$, then $\mu>2^\nu\ge\nu^+$ by
+Proposition~\ref{prop:linedigraph}, so (1) applies. Hence, for every
+$\lambda>\nu$, every shift graph of chromatic number $\lambda$ has a
+triangle-free subgraph of chromatic number $\kappa$, and the shift-graph family
+cannot refute \#1175 at any regular uncountable $\kappa$. With S$^+$
+(Corollary~\ref{cor:interpolation}) it holds for every $\lambda>\kappa$, with
+no exception, and by Corollary~\ref{cor:all} for every uncountable $\kappa$,
+regular or singular.
+\item \emph{The site's step [c] for shift graphs.} Triangle-free interpolation
+at $\kappa$ (step [c] of /report/1175) holds in ZFC when the triangle-free
+graph is a shift graph $\Sh(\mu)$: for all $\mu\ge\nu^+$, by Theorem~S; and for
+all $\mu>2^\kappa$, that is, for every shift graph of chromatic number
+$>\kappa$, by Corollary~\ref{cor:interpolation}. In general it is consistently
+false (Wang's GCH graph, \S\ref{ssec:prior}).
+\item \emph{What this does not do.} It does not settle \#1175 in either
+direction. It gives no $\lambda$ that works for all graphs, and it constructs no
+model in which some $\kappa$ has no $\lambda$. The site's reduction applies [c]
+to an arbitrary triangle-free subgraph $H$ of a finite-clique host. Our results
+say nothing about such an $H$ unless it contains a large shift graph.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[Galvin's question, \#739]\label{rem:739}
+Theorem~S gives ZFC instances of Galvin's property for shift graphs (subgraphs,
+not induced), and Corollary~\ref{cor:interpolation} gives the property for every
+shift graph and every regular uncountable $\kappa$ below its chromatic number.
+
+\emph{Galvin's own example.} $\Sh((2^{\aleph_0})^+)$ has $\chi=\aleph_2$ and no
+induced $\aleph_1$-chromatic subgraph under
+$2^{\aleph_0}=2^{\aleph_1}<2^{\aleph_2}$. In ZFC it has a non-induced
+triangle-free subgraph of chromatic number $\aleph_1$. Theorem~S alone does not
+reach that graph: for $\kappa=\aleph_1$ we have $\tau=2^{\aleph_0}$, and
+$\cf(2^{\aleph_0})=\cf(2^{\aleph_1})>\aleph_1$ by K\"onig. So
+$\nu=2^{\aleph_0}$ is not admissible, the least admissible $\nu$ is
+$(2^{\aleph_0})^{+\omega_1}$, and the threshold
+$((2^{\aleph_0})^{+\omega_1})^+$ lies above that graph. S$^+$ with
+$\rho=2^{\aleph_0}$ covers it, since $\cf\rho\ge\aleph_1=\kappa$ by K\"onig:
+through Theorem~A when $2^{\aleph_0}$ is regular, and through Theorem~B when it
+is singular. These observations concern shift graphs only and say nothing about
+\#739 for general graphs.
+\end{remark}
+
+\begin{example}[Small cases]\label{ex:small}
+\leavevmode
+\begin{itemize}
+\item $\kappa=\aleph_1$ under GCH: $\Sh(\aleph_3)$ has $\chi=\aleph_2$ and, by
+Theorem~S with $\nu=\aleph_1$, an $\aleph_1$-chromatic triangle-free subgraph.
+\item $\kappa=\aleph_1$ under $2^{\aleph_0}=2^{\aleph_1}=\aleph_3$:
+$\tau=\aleph_3$ is regular, so $\Sh(\mu)$ for every $\mu\ge\aleph_4$ has one
+(Theorem~A).
+\item $\kappa=\aleph_1$ under $2^{\aleph_0}=2^{\aleph_1}=\aleph_{\omega_2}$
+(Easton): $\tau=\aleph_{\omega_2}$ has cofinality $\omega_2$. Galvin's graph
+$\Sh(\aleph_{\omega_2+1})$, with $\chi=\aleph_2$, has one through Theorem~B.
+\end{itemize}
+\end{example}
+
+% ======================================================================
+\section{Open questions}\label{sec:open}
+
+\begin{itemize}
+\item \emph{\#1175 itself.} Neither a ZFC proof nor a model in which some
+uncountable $\kappa$ has no witness $\lambda$ is known. Positive consistency:
+DotCSV. Known failures: in ZFC only for $\lambda\le\kappa$ with $\kappa$ a
+successor (Land, Beltran); in particular models for particular $\lambda$
+(Komj\'ath--Shelah, Seijo, Wang).
+\item \emph{Triangle-free interpolation in general.} It is consistently false at
+$\aleph_1$, even with GCH (Wang). We do not know whether it can be proved for
+triangle-free graphs of sufficiently large chromatic number, which is what
+\#1175 would need.
+\item \emph{Shift graphs, remaining cases.} Subgraphs of shift
+graphs that contain no large $\Sh$ are not covered. Singular $\kappa$ is
+covered by Corollary~\ref{cor:all}.
+\item \emph{Other candidate counterexamples} are not addressed here: Land-type
+tree graphs, the Komj\'ath--Shelah forcing graphs, Wang's graph.
+\item \emph{Folklore.} Whether Theorem~S is folklore is not known
+(\S\ref{ssec:novelty}).
+\end{itemize}
+
+% ======================================================================
+\section*{Acknowledgements and review note}
+
+{\small
+Two blind referees checked the work. Each was a separate Claude session that
+saw only the part it reviewed, not our notes or the full package, so these are
+AI checks and no human reviewer was involved.
+
+\textbf{Referee 1} checked Theorem~S, Theorem~S$'$ and their surrounding text:
+the proofs line by line; the cardinal arithmetic; the small cases
+$\kappa=\aleph_1$ (under CH and under $\neg$CH) and $\kappa=\aleph_2$. It found
+no counterexample. Verdict: \emph{holds with fixes}; the proof of Theorem~S is
+correct as written, and so is S$'$. Novelty: \emph{probably new}; no source was
+found; the ingredients are classical, and it may be folklore. Fixes applied:
+(F1) Proposition~\ref{prop:linedigraph} is stated for infinite $\nu$ only; (F2)
+the trivial case of S$'$ is dropped: an earlier draft also stated a case
+$\kappa^{<\kappa}<\chi(D)\le2^\kappa$, and the referee pointed out that by
+Proposition~\ref{prop:linedigraph}, $\chi(L(D))=\kappa$ already there; (F3) an
+overclaim about Galvin's graph $\Sh((2^{\aleph_0})^+)$, which lies below
+Theorem~S's threshold, is removed; (F4) its optional strengthening through
+Todorcevic's colouring is included as Theorem~S$^+$.
+
+\textbf{Referee 2} checked S$^+$, the Corollary and the citations. Sources it
+checked: \cite{Tod87} \S5 through the OCR layer of the scanned paper, Rinot
+2011/2012 \cite{Ri11}, Po\'or--Rinot \cite{PR23}, the abstract of \cite{RT13},
+and Eisworth \cite{Ei07,Ei10}. Verdicts: S$^+$ \emph{holds with fixes};
+Corollary \emph{holds with fixes}; the mathematics is correct. Fixes applied:
+the precise pointer \cite[\S5, (5.1)--(5.2)]{Tod87} with the Solovay splitting
+step; the label ``[16] (= \cite{Tod87})'' in the Rinot quote, and the published
+version of \cite{Ri11}; \cite{RT13} in full, crediting Shelah and Moore for
+earlier cases of the rectangular form; removal of the wrong justification ``that
+is why S$^+$ needs $\rho$ regular''; S$^+$ strengthened to every
+$\rho\ge\kappa^{<\kappa}$ with $\cf\rho\ge\kappa$, through Shelah's $\PrOne$ for
+singular $\rho$, with the Lemma $\cf(\kappa^{<\kappa})\ge\kappa$; the
+Corollary's exception dropped, and the remarks and open questions updated to
+match.
+
+\emph{Literature search for \S\ref{ssec:novelty}.} We searched (30--31 Dec
+2026): erdosproblemaday.com (for \#1175, the problem page, /report/1175 and
+submissions 7mjpvq and rrzjvv; for \#739, the problem page, the 28 Dec write-up
+and submissions eeam0i, al03pb and 96a4h8); the Formal Conjectures files
+\texttt{1175.lean}, \texttt{739.lean}, \texttt{740.lean}, \texttt{918.lean},
+\texttt{919.lean}, \texttt{1176.lean}, and Formal Conjectures and teorth pull
+requests mentioning 1175; the scanned paper of Komj\'ath--Shelah 1988 via
+shelah.logic.at, pages 697 and 701--702; the LaTeX source of
+Lambie-Hanson--Rinot (arXiv 1708.06929), its tables of compactness and
+incompactness results; the LaTeX sources of Rinot (arXiv 1103.2838),
+Po\'or--Rinot (arXiv 2305.11155) and Eisworth (arXiv math/0703647, 0905.3754);
+the OCR text of \cite{Tod87} \S5; and GitHub repository and code search
+(``erdos\_1175'', ``erdos 1175'', ``shift graph'' together with chromatic and
+Galvin, Todorcevic together with 1175). That search found
+tanoy2k/erdos-1175-lean4-bounds (44 modules, none about shift graphs),
+Mandrilsquad1441/erdos-resultados/erdos1175 (last commit 27 Dec), and
+plasma-ai/erdos (its \#1175 page, and its summary of Komj\'ath's 2025 problem
+list, whose Problem 45(A) commentary mentions only Komj\'ath--Shelah). Referee~1
+also searched zbMATH reviews of Galvin 1973, Komj\'ath 1988, Komj\'ath 2002 and
+Shelah 1990; the abstracts of Komj\'ath--Shelah 1988, Lambie-Hanson--Soukup
+(arXiv 2002.02480) and the Baumgartner memorial (arXiv 1705.02219); and the
+arXiv API.
+
+\emph{Not re-reviewed.} The strengthened S$^+$, Lemma~\ref{lem:cf} and the
+exception-free Corollary~\ref{cor:interpolation} follow referee 2's own outline;
+they were not reviewed again in this wording. Theorem~S and its proof are
+unchanged throughout. This preprint re-typesets the reviewed note (submitted to
+erdosproblemaday.com as uepndq); the typesetting and rewording were not
+refereed.
+
+\emph{Scope.} Proved in ZFC: Theorem~S, Theorem~S$'$ and the Lemma
+$\cf(\kappa^{<\kappa})\ge\kappa$. Proved in ZFC from the cited theorems
+\cite{Tod87} (Theorem~A) and \cite{Sh:g} (Theorem~B): Theorem~S$^+$ and the
+Corollary. Theorem~S is formalised in Lean~4 with Mathlib, with no \texttt{sorry}
+and only the standard axioms; S$^+$ and Corollary~\ref{cor:interpolation} are
+formalised from Theorems~A and~B stated as hypotheses (repository folder
+\texttt{lean/}). Corollary~\ref{cor:all} is not formalised. No human has checked
+the proofs, and nothing here settles \#1175 or \#739.\par
+}
+
+\section*{AI disclosure}
+
+{\small
+Nacho Mascort directed this work. Claude (Anthropic, Claude Opus 5.5, in Claude
+Code) chose the approach, found the proofs, searched the literature and wrote
+this text. The two blind reviews described in the review note were done by
+separate Claude sessions. No human has checked the mathematics, and no code from
+other repositories was run.\par
+}
+
+% ======================================================================
+\begin{thebibliography}{Sh:572}
+\small
+
+\bibitem[Ei07]{Ei07}
+T.~Eisworth, \emph{A note on strong negative partition relations},
+arXiv:math/0703647.
+
+\bibitem[Ei10]{Ei10}
+T.~Eisworth, \emph{Club-guessing, stationary reflection, and coloring
+theorems}, Ann. Pure Appl. Logic 161 (2010), 1216--1243 (arXiv:0905.3754).
+
+\bibitem[EH68]{EH68}
+P.~Erd\H{o}s, A.~Hajnal, \emph{On chromatic number of infinite graphs}, in:
+Theory of Graphs (Tihany 1966), Academic Press, 1968, 83--98.
+
+\bibitem[EHR65]{EHR65}
+P.~Erd\H{o}s, A.~Hajnal, R.~Rado, \emph{Partition relations for cardinal
+numbers}, Acta Math. Acad. Sci. Hungar. 16 (1965), 93--196.
+
+\bibitem[ER60]{ER60}
+P.~Erd\H{o}s, R.~Rado, \emph{A construction of graphs without triangles having
+pre-assigned order and chromatic number}, J. London Math. Soc. 35 (1960),
+445--448.
+
+\bibitem[EPD]{EPD}
+erdosproblemaday.com: /problem/1175, /report/1175, /submission/7mjpvq,
+/submission/rrzjvv, /problem/739, /submission/eeam0i, /submission/al03pb, and
+the \#739 write-up of 28 Dec 2026.
+
+\bibitem[FC]{FC}
+Formal Conjectures: \nolinkurl{FormalConjectures/ErdosProblems/1175.lean},
+\texttt{739.lean}, \texttt{740.lean}.
+
+\bibitem[Ga73]{Ga73}
+F.~Galvin, \emph{Chromatic numbers of subgraphs}, Period. Math. Hungar. 4
+(1973), 117--119 (not read).
+
+\bibitem[HE72]{HE72}
+C.~C.~Harner, R.~C.~Entringer, \emph{Arc colorings of digraphs}, J. Combin.
+Theory Ser. B 13 (1972), 219--225.
+
+\bibitem[Ko88b]{Ko88b}
+P.~Komj\'ath, \emph{Consistency results on infinite graphs}, Israel J. Math. 61
+(1988), 285--294 (not read).
+
+\bibitem[KS88]{KS88}
+P.~Komj\'ath, S.~Shelah, \emph{Forcing constructions for uncountably chromatic
+graphs}, J. Symbolic Logic 53 (1988), 696--707.
+
+\bibitem[Mo06]{Mo06}
+J.~T.~Moore, \emph{A solution to the L space problem}, J. Amer. Math. Soc. 19
+(2006), 717--736.
+
+\bibitem[PR81]{PR81}
+S.~Poljak, V.~R\"odl, \emph{On the arc-chromatic number of a digraph}, J.
+Combin. Theory Ser. B 31 (1981), 190--198.
+
+\bibitem[PR23]{PR23}
+M.~Po\'or, A.~Rinot, \emph{A Shelah group in ZFC}, arXiv:2305.11155.
+
+\bibitem[Ri11]{Ri11}
+A.~Rinot, \emph{Transforming rectangles into squares, with applications to
+strong colorings}, Adv. Math. 231 (2012), no.~2, 1085--1099
+(arXiv:1103.2838).
+
+\bibitem[RT13]{RT13}
+A.~Rinot, S.~Todorcevic, \emph{Rectangular square-bracket operation for
+successor of regular cardinals}, Fund. Math. 220 (2013), no.~2, 119--128.
+
+\bibitem[Sh:g]{Sh:g}
+S.~Shelah, \emph{Cardinal Arithmetic}, Oxford Logic Guides 29, Oxford
+University Press, 1994; Ch.~II is [Sh:355], ``$\aleph_{\omega+1}$ has a Jonsson
+algebra''. Conclusion 4.1(a), p.~67, as stated in \cite{Ei07,Ei10}; the book
+was not read.
+
+\bibitem[Sh:572]{Sh:572}
+S.~Shelah, \emph{Colouring and non-productivity of $\aleph_2$-c.c.}, Ann. Pure
+Appl. Logic 84 (1997), 153--174.
+
+\bibitem[Tod87]{Tod87}
+S.~Todorcevic, \emph{Partitioning pairs of countable ordinals}, Acta Math. 159
+(1987), 261--294; \S5, (5.1)--(5.2).
+
+\bibitem[Va99]{Va99}
+V\'azsonyi, \emph{Some of Paul's favourite problems} (FC's source for the
+statement).
+
+\end{thebibliography}
+
+\end{document}
