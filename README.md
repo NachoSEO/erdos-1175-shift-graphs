@@ -1,8 +1,10 @@
 # Triangle-free subgraphs of exact chromatic number κ in shift graphs (Erdős #1175, partial)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25843110.svg)](https://doi.org/10.5281/zenodo.25843110)
+
 **Paper:** [`paper/paper.pdf`](paper/paper.pdf) (also [HTML](paper/paper.html) and [LaTeX source](paper/paper.tex)) ·
 **Lean 4 proof of Theorem S:** [`lean/`](lean/) (sorry-free; axioms `propext`, `Classical.choice`, `Quot.sound`) ·
-**How to cite:** [`CITATION.cff`](CITATION.cff)
+**How to cite:** DOI [10.5281/zenodo.25843110](https://doi.org/10.5281/zenodo.25843110), see also [`CITATION.cff`](CITATION.cff)
 
 This repository is the standalone, citable home of the result first published in
 [NachoSEO/erdos-results, `p1175/`](https://github.com/NachoSEO/erdos-results/tree/main/p1175) and submitted to

@@ -6,6 +6,7 @@ authors:
   - family-names: Mascort
     given-names: Nacho
 version: 1.0.0
+doi: 10.5281/zenodo.25843110
 date-released: "2026-12-31"
 repository-code: "https://github.com/NachoSEO/erdos-1175-shift-graphs"
 license: CC-BY-4.0
